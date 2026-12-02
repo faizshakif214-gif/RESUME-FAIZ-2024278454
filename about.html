@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-ms="Tentang Saya | FAIZSHAKIF">About Me | FAIZSHAKIF</title>
+
+  <!-- Fonts from Google Fonts: Anton (big headings) + Roboto Condensed (small text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- One CSS file is shared by ALL pages -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="top">
+  <!-- ==================== OPENING SCREEN (shows "Let's Go !!!" then fades away) ==================== -->
+  <div class="intro">
+  <p data-ms="Jom Mulakan !!!">Let's Go !!!</p>
+  </div>
+
+  <!-- ==================== TOP BAR (same on every page) ==================== -->
+  <header class="topbar">
+    <a class="menu-button" href="#menu" aria-label="Open menu"><span></span><span></span><span></span></a>
+    <a class="logo" href="index.html">FAIZSHAKIF</a>
+    <div class="lang-switch">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="ms">BM</button>
+    </div>
+  </header>
+
+  <!-- ==================== FULL SCREEN MENU (same on every page) ====================
+       The MENU button links to "#menu". CSS shows this box only when the
+       address ends with #menu. Each link opens another PAGE. -->
+  <nav class="menu" id="menu">
+    <a class="menu-close" href="#top" aria-label="Close menu"><span></span><span></span><span></span></a>
+    <ul>
+      <li><a href="index.html"><span>00</span><span class="menu-text" data-ms="UTAMA">HOME</span></a></li>
+      <li><a href="about.html" class="current"><span>01</span><span class="menu-text" data-ms="TENTANG SAYA">ABOUT ME</span></a></li>
+      <li><a href="experience.html"><span>02</span><span class="menu-text" data-ms="PENGALAMAN">EXPERIENCE</span></a></li>
+      <li><a href="education.html"><span>03</span><span class="menu-text" data-ms="PENDIDIKAN">EDUCATION</span></a></li>
+      <li><a href="skills.html"><span>04</span><span class="menu-text" data-ms="KEMAHIRAN">SKILLS</span></a></li>
+      <li><a href="hobbies.html"><span>06</span><span class="menu-text" data-ms="HOBI">HOBBIES</span></a></li>
+      <li><a href="gallery.html"><span>05</span><span class="menu-text" data-ms="GALERI">GALLERY</span></a></li>
+      <li><a href="sitemap.html"><span>07</span><span class="menu-text" data-ms="Peta Halaman">SITEMAP</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- Back to top button -->
+  <a class="to-top" href="#top" title="Back to top">&uarr;</a>
+
+  <!-- ==================== PAGE CONTENT (everything between the menu and the footer) ==================== -->
+  <main>
+    <!-- ==================== ABOUT ME ==================== -->
+    <section class="section dark about" id="about">
+      <!-- Main photo -->
+      <div class="photo about-photo"><img src="images/about-me1.jpg" alt="This is me" style="filter: brightness(0.7);"></div>
+
+      <!-- Text area: left = description, right = details -->
+      <div class="about-text">
+        <!-- Left column: ayah + description + second photo -->
+        <div>
+          <p class="label" data-ms="PENERANGAN">DESCRIPTION</p>
+          <!-- The ayah (quote) -->
+          <p class="about-intro">" فَإِنَّ مَعَ الْعُسْرِ يُسْرًا "</p>
+          <!-- Description paragraph -->
+          <p class="small-text" data-ms="Hai! Ini ialah ayat yang sentiasa memberi saya semangat, dan nama saya Shah Faiz. Saya pelajar Pengurusan Maklumat di UiTM. Saya berminat untuk mempelajari sistem maklumat, teknologi dan pengurusan data. Pada masa hadapan, saya berharap dapat membina kerjaya dalam bidang IT, terutamanya dalam pengurusan sistem atau pentadbiran pangkalan data. Saya juga ingin meningkatkan kemahiran dan menambah pengalaman untuk mencapai matlamat kerjaya saya.">
+            Hi ! This is the ayah that always motivate me , and My name is Shah Faiz. I am an Information Management student at UiTM. I am interested in learning about information systems, technology and data management. In the future, I hope to build a career in the IT field, especially in system management or database administration. I also want to improve my skills and gain more experience to achieve my career goals.
+          </p>
+          <!-- Second photo -->
+          <div class="photo description-photo"><img src="images/about-me.jpg" alt="This is also me" style="object-position: top 80%; filter: brightness(0.7);"></div>
+        </div>
+        <!-- Right column: details table -->
+        <div>
+          <p class="label" data-ms="BUTIRAN">DETAILS</p>
+          <table class="details-table">
+            <tr><th scope="row" data-ms="Nama">Name</th><td> Ahmad Shah Faiz Mohd Shakif</td></tr>
+            <tr><th scope="row" data-ms="ID Pelajar">Student ID</th><td>2024278454</td></tr>
+            <tr><th scope="row" data-ms="Program">Programme</th><td data-ms="Diploma Pengurusan Maklumat">Diploma in Information Management</td></tr>
+            <tr><th scope="row" data-ms="Lokasi">Location</th><td>Kepong, Kuala Lumpur</td></tr>
+            <tr><th scope="row" data-ms="E-mel">Email</th><td><a href="mailto:faizshakif214@gmail.com">faizshakif214@gmail.com</a></td></tr>
+            <tr><th scope="row" data-ms="Ibu bapa">Parents</th><td>Mohd Shakif & Mazliza</td></tr>
+            <tr><th scope="row" data-ms="CGPA Semasa">Currents CGPA</th><td>3.54</td></tr>
+            <tr><th scope="row" data-ms="Semester">Semester</th><td data-ms="Semester 5 (semasa)">Currently Semester 5</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Big title -->
+      <h2 class="big-title" data-ms="TENTANG SAYA">ABOUT ME</h2>
+      <!-- Page number -->
+      <p class="page-number">28</p>
+    </section>
+
+    <!-- ==================== NEXT PAGE LINK (bottom of the page) ==================== -->
+    <div class="page-end">
+      <a class="next-link" href="experience.html" data-ms="HALAMAN SETERUSNYA: PENGALAMAN &rarr;">NEXT PAGE: EXPERIENCE &rarr;</a>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER (same on every page) ==================== -->
+  <footer>
+    <p data-ms="&copy; 2026 SHAH FAIZ. Tugasan IMD318 - UiTM.">&copy; 2026 SHAH FAIZ. IMD318 Assignment - UiTM.</p>
+  </footer>
+
+  <!-- JavaScript: language switch EN / BM (all pages) -->
+  <script src="lang.js"></script>
+</body>
+</html>

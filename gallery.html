@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-ms="Galeri | FAIZSHAKIF">Gallery | FAIZSHAKIF</title>
+
+  <!-- Fonts from Google Fonts: Anton (big headings) + Roboto Condensed (small text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- One CSS file is shared by ALL pages -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="top">
+
+  <!-- ==================== TOP BAR (same on every page) ==================== -->
+  <header class="topbar">
+    <a class="menu-button" href="#menu" aria-label="Open menu"><span></span><span></span><span></span></a>
+    <a class="logo" href="index.html">FAIZSHAKIF</a>
+    <div class="lang-switch">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="ms">BM</button>
+    </div>
+  </header>
+
+  <!-- ==================== FULL SCREEN MENU (same on every page) ==================== -->
+  <nav class="menu" id="menu">
+    <a class="menu-close" href="#top" aria-label="Close menu"><span></span><span></span><span></span></a>
+    <ul>
+      <li><a href="index.html"><span>00</span><span class="menu-text" data-ms="UTAMA">HOME</span></a></li>
+      <li><a href="about.html"><span>01</span><span class="menu-text" data-ms="TENTANG SAYA">ABOUT ME</span></a></li>
+      <li><a href="experience.html"><span>02</span><span class="menu-text" data-ms="PENGALAMAN">EXPERIENCE</span></a></li>
+      <li><a href="education.html"><span>03</span><span class="menu-text" data-ms="PENDIDIKAN">EDUCATION</span></a></li>
+      <li><a href="skills.html"><span>04</span><span class="menu-text" data-ms="KEMAHIRAN">SKILLS</span></a></li>
+      <li><a href="hobbies.html" class="current"><span>05</span><span class="menu-text" data-ms="HOBI">HOBBIES</span></a></li>
+      <li><a href="gallery.html"><span>06</span><span class="menu-text" data-ms="GALERI">GALLERY</span></a></li>
+      <li><a href="sitemap.html"><span>07</span><span class="menu-text" data-ms="Peta Halaman">SITEMAP</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- Back to top button -->
+  <a class="to-top" href="#top" title="Back to top">&uarr;</a>
+
+  <!-- ==================== PAGE CONTENT (everything between the menu and the footer) ==================== -->
+  <main>
+    <section class="section dark photos-page" id="gallery">
+      <!-- Title and short text -->
+      <div class="mosaic-head">
+        <h2 class="big-title" data-ms="GALERI">GALLERY</h2>
+        <p class="small-text" data-ms="Klik mana-mana gambar untuk lihat saiz penuh.">Click any photo to view it full size.</p>
+      </div>
+
+      <!-- Each tile opens the full-size viewer with the same number (#photo-1 ...) -->
+      <div class="mosaic">
+        <!-- Tile 01 - With the boys -->
+        <a class="tile t-tall" id="tile-1" href="#photo-1">
+          <div class="photo"><img src="images/gallery(2).jpg"></div>
+          <span class="tile-no">01</span>
+          <span class="tile-cap" data-ms="Bersama kawan">With the boys</span>
+        </a>
+        <!-- Tile 02 - With my family -->
+        <a class="tile t-wide" id="tile-2" href="#photo-2">
+          <div class="photo"><img src="images/gallery(1).jpg"></div>
+          <span class="tile-no">02</span>
+          <span class="tile-cap" data-ms="Bersama Keluarga">With my family</span>
+        </a>
+        <!-- Tile 03 - Favourite drinks -->
+        <a class="tile" id="tile-3" href="#photo-3">
+          <div class="photo"><img src="images/gallery(6).jpg"></div>
+          <span class="tile-no">03</span>
+          <span class="tile-cap" data-ms="Minuman Kegemaran">Favourite Drinks</span>
+        </a>
+        <!-- Tile 04 - Favourite anime -->
+        <a class="tile" id="tile-4" href="#photo-4">
+          <div class="photo"><img src="images/gallery(3).jpg"></div>
+          <span class="tile-no">04</span>
+          <span class="tile-cap" data-ms="Anime Kegemaran">Favourite Anime</span>
+        </a>
+        <!-- Tile 05 - Favourite panorama -->
+        <a class="tile" id="tile-5" href="#photo-5">
+          <div class="photo"><img src="images/gallery(5).jpg"></div>
+          <span class="tile-no">05</span>
+          <span class="tile-cap" data-ms="Panorama Kegemaran">Favourite Panorama</span>
+        </a>
+        <!-- Tile 06 - Abu -->
+        <a class="tile t-tall" id="tile-6" href="#photo-6">
+          <div class="photo"><img src="images/gallery(4).jpg"></div>
+          <span class="tile-no">06</span>
+          <span class="tile-cap" data-ms="Abu">Abu</span>
+        </a>
+        <!-- Tile 07 - Video - Hiking -->
+        <a class="tile t-wide" id="tile-7" href="#photo-7">
+          <div class="photo"><img src="images/Video-poster.jpg" alt="Video 1"></div>
+          <span class="tile-play" aria-hidden="true"></span>
+          <span class="tile-no">07</span>
+          <span class="tile-cap" data-ms="Hiking">Hiking</span>
+        </a>
+        <!-- Tile 08 - Video - Some hobbies -->
+        <a class="tile" id="tile-8" href="#photo-8">
+          <div class="photo"><img src="images/video-cover1.jpg" alt="Video 1"></div>
+          <span class="tile-play" aria-hidden="true"></span>
+          <span class="tile-no">08</span>
+          <span class="tile-cap" data-ms="Hobi">Some hobbies</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== NEXT PAGE LINK (bottom of the page) ==================== -->
+    <div class="page-end">
+      <a class="next-link" href="sitemap.html" data-ms="HALAMAN SETERUSNYA: Peta Halaman&rarr;">NEXT PAGE: SITEMAP &rarr;</a>
+    </div>
+  </main>
+
+  <!-- ==================== FULL SIZE VIEWERS ====================
+       Placed OUTSIDE <main> on purpose (main has a transform animation,
+       and that would break position: fixed inside it). -->
+
+  <!-- Viewer 1 - With the boys -->
+  <div class="lightbox" id="photo-1">
+    <a class="lb-close" href="#tile-1" aria-label="Close photo"><span></span><span></span><span></span></a>
+    <a class="lb-arrow lb-prev" href="#photo-8" aria-label="Previous photo">&larr;</a>
+    <figure class="lb-figure">
+      <div class="photo"><img src="images/gallery(2).jpg"></div>
+      <figcaption><b>01 / 08</b></figcaption>
+    </figure>
+    <a class="lb-arrow lb-next" href="#photo-2" aria-label="Next photo">&rarr;</a>
+  </div>
+
+  <!-- Viewer 2 - With my family -->
+  <div class="lightbox" id="photo-2">
+    <a class="lb-close" href="#tile-2" aria-label="Close photo"><span></span><span></span><span></span></a>
+    <a class="lb-arrow lb-prev" href="#photo-1" aria-label="Previous photo">&larr;</a>
+    <figure class="lb-figure">
+      <div class="photo"><img src="images/gallery(1).jpg"></div>
+      <figcaption><b>02 / 08</b></figcaption>
+    </figure>
+    <a class="lb-arrow lb-next" href="#photo-3" aria-label="Next photo">&rarr;</a>
+  </div>
+
+  <!-- Viewer 3 - Favourite drinks -->
+  <div class="lightbox" id="photo-3">
+    <a class="lb-close" href="#tile-3" aria-label="Close photo"><span></span><span></span><span></span></a>
+    <a class="lb-arrow lb-prev" href="#photo-2" aria-label="Previous photo">&larr;</a>
+    <figure class="lb-figure">
+      <div class="photo"><img src="images/gallery(6).jpg"></div>
+      <figcaption><b>03 / 08</b></figcaption>
+    </figure>
+    <a class="lb-arrow lb-next" href="#photo-4" aria-label="Next photo">&rarr;</a>
+  </div>
+
+  <!-- Viewer 4 - Favourite anime -->
+  <div class="lightbox" id="photo-4">
+    <a class="lb-close" href="#tile-4" aria-label="Close photo"><span></span><span></span><span></span></a>
+    <a class="lb-arrow lb-prev" href="#photo-3" aria-label="Previous photo">&larr;</a>
+    <figure class="lb-figure">
+      <div class="photo"><img src="images/gallery(3).jpg"></div>
+      <figcaption><b>04 / 08</b></figcaption>
+    </figure>
+    <a class="lb-arrow lb-next" href="#photo-5" aria-label="Next photo">&rarr;</a>
+  </div>
+
+  <!-- Viewer 5 - Favourite panorama -->
+  <div class="lightbox" id="photo-5">
+    <a class="lb-close" href="#tile-5" aria-label="Close photo"><span></span><span></span><span></span></a>
+    <a class="lb-arrow lb-prev" href="#photo-4" aria-label="Previous photo">&larr;</a>
+    <figure class="lb-figure">
+      <div class="photo"><img src="images/gallery(5).jpg"></div>
+      <figcaption><b>05 / 08</b></figcaption>
+    </figure>
+    <a class="lb-arrow lb-next" href="#photo-6" aria-label="Next photo">&rarr;</a>
+  </div>
+
+  <!-- Viewer 6 - Abu -->
+  <div class="lightbox" id="photo-6">
+    <a class="lb-close" href="#tile-6" aria-label="Close photo"><span></span><span></span><span></span></a>
+    <a class="lb-arrow lb-prev" href="#photo-5" aria-label="Previous photo">&larr;</a>
+    <figure class="lb-figure">
+      <div class="photo"><img src="images/gallery(4).jpg"></div>
+      <figcaption><b>06 / 08</b></figcaption>
+    </figure>
+    <a class="lb-arrow lb-next" href="#photo-7" aria-label="Next photo">&rarr;</a>
+  </div>
+
+  <!-- Viewer 7 - Video - Hiking -->
+  <div class="lightbox" id="photo-7">
+    <a class="lb-close" href="#tile-7" aria-label="Close photo"><span></span><span></span><span></span></a>
+    <a class="lb-arrow lb-prev" href="#photo-6" aria-label="Previous photo">&larr;</a>
+    <figure class="lb-figure">
+      <div class="photo"><video src="images/video-gallery.mp4" poster="images/Video-poster.jpg" controls playsinline preload="none"></video></div>
+      <figcaption><b>07 / 08</b></figcaption>
+    </figure>
+    <a class="lb-arrow lb-next" href="#photo-8" aria-label="Next photo">&rarr;</a>
+  </div>
+
+  <!-- Viewer 8 - Video - Some hobbies -->
+  <div class="lightbox" id="photo-8">
+    <a class="lb-close" href="#tile-8" aria-label="Close photo"><span></span><span></span><span></span></a>
+    <a class="lb-arrow lb-prev" href="#photo-7" aria-label="Previous photo">&larr;</a>
+    <figure class="lb-figure">
+      <div class="photo"><video src="images/video-gallery2.mp4" poster="images/video-cover1.jpg" controls playsinline preload="none"></video></div>
+      <figcaption><b>08 / 08</b></figcaption>
+    </figure>
+    <a class="lb-arrow lb-next" href="#photo-1" aria-label="Next photo">&rarr;</a>
+  </div>
+
+  <!-- ==================== FOOTER (same on every page) ==================== -->
+  <footer>
+    <p data-ms="&copy; 2026 SHAH FAIZ. Tugasan IMD318 - UiTM.">&copy; 2026 SHAH FAIZ. IMD318 Assignment - UiTM.</p>
+  </footer>
+
+  <!-- JavaScript: language switch EN / BM (all pages) -->
+  <script src="lang.js"></script>
+  <!-- JavaScript: plays the video when its viewer opens -->
+  <script src="gallery.js"></script>
+</body>
+</html>

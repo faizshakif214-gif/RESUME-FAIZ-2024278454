@@ -1,0 +1,2374 @@
+/* =====================================================
+   PERSONAL RESUME WEBSITE - style.css
+   IMD318 | Black & white editorial resume design
+   -----------------------------------------------------
+   HOW THIS FILE IS ORGANISED
+   1. Basic settings (colours, fonts)
+   2. Parts that are used many times (titles, circles, photos)
+   3. Each part of a page, one by one
+   4. Desktop layout (screens wider than 800px)
+   5. Interactive parts (opening screen, top bar, menu, hover)
+   6. Multi-page extras (page fade-in, clock, EN | BM button)
+   7. Experience photo panels (slide up)
+   8. Education split gallery
+   10. Gallery page (mosaic + full size viewer)
+   11. Video in the gallery
+   12. Hobbies: music player + guitar video frame
+   13. Hobbies: the black music section opens
+   14. Hobbies page: header + four hobby cards
+   15. Site map page
+   ===================================================== */
+
+
+/* ---------- 1. BASIC SETTINGS ---------- */
+
+/* Colours are saved here so I can change them in one place */
+:root {
+  --paper: #efede6;   /* cream background of the pages */
+  --ink: #111111;     /* black text */
+  --dark: #1c1c1c;    /* black sections */
+  --grey: #b9b6b0;    /* photo placeholder colour */
+  --line: #111111;    /* thin lines */
+  --blood: #c4001a;   /* red slash and accents (Site Map page) */
+}
+
+/* Make width/height include padding and border (easier to measure) */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  height: 100%;
+  scroll-behavior: smooth;   /* smooth scrolling for back-to-top and the menu */
+}
+
+.zoom-out { zoom: 0.9; }
+.zoom-in  { zoom: 1.1; }
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: "Roboto Condensed", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding-top: 56px;         /* space for the fixed top bar so it does not cover the page */
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  animation: page-in 0.6s ease both;   /* each page fades in when it opens */
+}
+
+main > .section:last-of-type {
+  flex-grow: 1;
+  align-content: space-between;
+}
+
+ul {list-style: none;}
+
+a {color: inherit;}
+
+
+/* ---------- 2. PARTS USED MANY TIMES ---------- */
+
+/* Each part of a page = one full-width section.
+   The padding line keeps the content in the middle (max 1100px wide)
+   while the background colour still goes edge to edge. */
+.section {
+  background-color: var(--paper);
+  padding: 24px max(20px, calc((100% - 1100px) / 2));
+  display: grid;
+  gap: 16px;
+}
+
+/* A thin line between two cream sections on the same page */
+.section + .section:not(.dark) {
+  border-top: 2px solid var(--ink);
+}
+
+/* Black sections (About Me, Institution and the Clock) */
+.dark {
+  background-color: var(--dark);
+  color: var(--paper);
+}
+
+/* The huge headings */
+.big-title {
+  font-family: "Anton", Impact, sans-serif;
+  font-weight: 400;
+  font-size: 2.6rem;
+  line-height: 1;
+  text-transform: uppercase;
+  transition: letter-spacing 0.3s;
+}
+
+/* Move a word to the right side */
+.right {
+  text-align: right;
+  justify-self: end;
+}
+
+/* Small body text */
+.small-text {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Small labels like SUMMARY, DESCRIPTION */
+.label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+/* Medium headings (company name, dates) */
+h3 {
+  font-family: "Anton", Impact, sans-serif;
+  font-weight: 400;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+}
+
+/* Circle with a number or letter inside */
+.circle {
+  width: 46px;
+  height: 46px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+/* Photo box. Shows a grey box until I add a real photo. */
+.photo {
+  background-color: var(--grey);
+  color: #6b6863;
+  min-height: 200px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform 0.4s ease;
+}
+
+/* When I put <img> inside .photo, it fills the box and turns black & white if i want*/
+.photo img {
+  position: absolute;   /* ← gambar duduk DALAM frame, tak tolak frame */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-position: middle;
+  object-fit: cover; /* Boleh jugak apply Filter untuk Gambar */
+}
+
+.side-photo { 
+  min-height: 300px;
+}
+
+/* Bullet list with small square dots */
+.bullets li {
+  font-size: 12px;
+  padding: 4px 0 4px 14px;
+  border-bottom: 1px solid currentColor;
+  position: relative;
+}
+
+.bullets li::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  background-color: currentColor;
+  position: absolute;
+  left: 2px;
+  top: 12px;
+}
+
+/* A list split into two columns */
+ul.two-columns {
+  columns: 2;
+  column-gap: 24px;
+}
+
+div.two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+/* Row with titles on the left and the year on the right */
+.job-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 2px solid currentColor;
+  padding-bottom: 8px;
+}
+
+.position {
+  font-weight: 700;
+  font-size: 13px;
+  padding: 8px 0;
+}
+
+.sub-heading {
+  font-size: 1rem;
+  border-bottom: 1px solid currentColor;
+  margin-bottom: 8px;
+}
+
+/* Numbered steps (used in Experience and Education) */
+.steps article {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  transition: background-color 0.25s, color 0.25s, padding 0.25s;
+}
+
+
+/* ---------- 3. EACH SLIDE ---------- */
+
+/* --- 1. Cover --- */
+.cover-title {
+  font-family: "Anton", Impact, sans-serif;
+  font-weight: 400;
+  font-size: 6rem;
+  line-height: 0.9;
+}
+
+.cover-photo {
+  height: 300px;
+  min-height: 0px;
+}
+
+/* Text turned sideways */
+.vertical-text {
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 1.6rem;
+  writing-mode: vertical-rl;
+  display: none; /* hidden on phone, shown on desktop */
+}
+
+.cover-info {
+  font-size: 11px;
+  align-self: end;
+}
+
+.cover-info table {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+}
+
+.cover-info td {
+  border-top: 1px solid var(--line);
+  padding: 4px 0;
+}
+
+.cover-info td:last-child {
+  text-align: right;
+  font-weight: 700;
+}
+
+/* --- 2. Contents --- */
+.contents-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.contents-list li {
+  display: flex;
+  gap: 40px;
+  font-size: 11px;
+  padding: 4px 0;
+  transition: padding-left 0.25s;
+}
+
+.contents-list a {
+  text-decoration: none;
+}
+
+.contents-list a:hover {
+  text-decoration: underline;
+}
+
+.wide-photo {
+  height: 300px;
+  min-height: 0;
+}
+
+/* --- 3. About me --- */
+.about-text {
+  display: grid;
+  grid-template-columns: 1fr;   /* phone: tersusun ke bawah */
+  gap: 24px;
+  text-align: justify;
+}
+
+.description-photo {
+  height: 185px;
+  min-height: 0;
+  margin-top: 16px;
+}
+
+/* ---------- Jadual details ---------- */
+.details-table {
+  width: 100%;
+  border-collapse: collapse;   /* garisan antara sel bercantum */
+  font-size: 12px;
+}
+
+.details-table th,
+.details-table td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid #555;
+}
+
+.details-table th {
+  font-family: "Anton", Impact, sans-serif;
+  font-weight: 400;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  width: 32%;
+}
+
+.details-table tr {
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.details-table tr:hover {
+  background-color: var(--paper);
+  color: var(--dark);
+}
+
+.about-intro {
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.page-number {
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 3.2rem;
+  text-align: right;
+}
+
+/* --- 4. Experience --- */
+.steps.four {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+
+}
+
+.steps.four .year {
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+
+.steps.four .circle {
+  margin-bottom: 8px;
+}
+
+.steps.four h3 {
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+/* --- 6. Education (list version of the steps) --- */
+.steps.list article {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  position: relative;            /* keeps the clickable area inside the card */
+}
+
+/* --- 7. Institution --- */
+.job-header,
+.institution-content {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 16px;
+  align-items: center;
+}
+
+.job-header .position,
+.institution-content .position,
+.institution-content ul {
+  grid-column: 1 / -1;
+}
+
+/* --- 8. Communication skills --- */
+.communication .job-title-row,
+.communication .two-columns {
+  grid-column: 1 / -1;
+}
+
+/* --- 9. Technical skills --- */
+.skills-list li {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.skills-list .label {
+  margin-top: 12px;
+}
+
+.skills .big-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* --- 10. Volunteer work --- */
+.big-title.spread {
+  display: flex;
+  justify-content: space-between;
+}
+
+.volunteer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.volunteer-grid figcaption {
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.volunteer-grid .photo {
+  min-height: 160px;
+}
+
+/* --- 11. Hobbies --- */
+.hobbies-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.hobby-list li {
+  border-top: 1px solid var(--line);
+  padding: 6px 0;
+  display: flex;
+  gap: 16px;
+}
+
+.hobby-list h3 {
+  font-size: 0.8rem;
+  min-width: 70px;
+}
+
+/* --- 12. Get in touch --- */
+.contact-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.contact-details .label {
+  margin-top: 14px;
+}
+
+/* --- Footer --- */
+footer {
+  text-align: center;
+  font-size: 11px;
+  padding: 18px 0;
+  background-color: var(--dark);
+  color: var(--paper);
+}
+
+
+/* ---------- 4. DESKTOP LAYOUT ----------
+   Everything above works on a phone (one column).
+   Below, screens wider than 800px get the layout
+   from the design. "grid-template-areas" is like
+   drawing the slide on a grid with names. */
+
+@media (min-width: 801px) {
+
+  .section {
+    padding-top: 32px;
+    padding-bottom: 32px;
+    gap: 20px;
+  }
+
+  .big-title {
+    font-size: 5.5rem;
+  }
+
+  /* --- Cover --- */
+  .cover {
+    grid-template-columns: 1.3fr 0.15fr 1fr;
+    grid-template-areas:
+      "title vert photo"
+      "title vert info";
+    min-height: 520px;
+  }
+  .cover-title    { grid-area: title; font-size: 11rem; }
+  .vertical-text  { grid-area: vert; display: block; justify-self: center; }
+  .cover-photo    { grid-area: photo; }
+  .cover-info     { grid-area: info; }
+
+  /* --- Contents --- */
+  .contents {
+    grid-template-areas:
+      "list"
+      "title"
+      "photo";
+  }
+  .contents-list { grid-area: list; grid-template-columns: 1fr 1fr 1fr; }
+  .contents .big-title { grid-area: title; text-align: center; font-size: 6rem; }
+  .wide-photo    { grid-area: photo; }
+
+  /* --- About me --- */
+  .about {
+    grid-template-columns: 1fr 1.6fr;
+    grid-template-areas:
+      "photo text"
+      "title number";
+    min-height: 520px;
+  }
+  .about-photo   { grid-area: photo; }
+  .about-text {
+  grid-area: text;
+  grid-template-columns: 4fr 2fr;
+  gap: 32px;
+  justify-content: start;
+  }
+  .about .big-title { grid-area: title; align-self: end; }
+  .page-number   { grid-area: number; align-self: end; font-size: 5.5rem; line-height: 1; }
+
+  /* --- Experience --- */
+  .experience {
+    grid-template-columns: 1fr 1.3fr 1.3fr;
+    grid-template-areas:
+      "title title summary"
+      "photo steps steps";
+  }
+  .experience .big-title { grid-area: title; }
+  .summary       { grid-area: summary; justify-self: end; max-width: 300px; }
+  .experience .side-photo { grid-area: photo; }
+  .steps.four    { grid-area: steps; grid-template-columns: repeat(4, 1fr); }
+
+  /* --- Job position --- */
+  .job {
+    grid-template-columns: 1fr 2fr;
+    grid-template-areas:
+      "photo header"
+      "photo bullets"
+      "photo title";
+  }
+  .job .side-photo { grid-area: photo; }
+  .job-header    { grid-area: header; }
+  .job .bullets  { grid-area: bullets; }
+  .job .big-title { grid-area: title; align-self: end; }
+
+  /* --- Education --- */
+  .education {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "photo steps"
+      "title steps";
+  }
+  .education .side-photo { grid-area: photo; }
+  .education .steps      { grid-area: steps; }
+  .education .big-title  { grid-area: title; align-self: end; }
+
+  /* --- Institution --- */
+  .institution {
+    grid-template-columns: 1fr 2fr;
+    grid-template-areas:
+      "photo content"
+      "photo title";
+  }
+  .institution .side-photo { grid-area: photo; }
+  .institution-content     { grid-area: content; }
+  .institution .big-title  { grid-area: title; align-self: end; }
+
+  /* --- Communication skills --- */
+  .communication {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  /* --- Technical skills --- */
+  .skills {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "list photo"
+      "title title";
+  }
+  .skills-list   { grid-area: list; max-width: 320px; }
+  .skills .side-photo { grid-area: photo; }
+  .skills .big-title  { grid-area: title; }
+
+  /* --- Volunteer work --- */
+  .volunteer-grid { grid-template-columns: repeat(4, 1fr); }
+  .volunteer-grid .photo { min-height: 220px; }
+
+  /* --- Hobbies --- */
+  .hobbies {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "title photos"
+      "bottom text";
+  }
+  .hobbies .big-title { grid-area: title; }
+  .hobbies-photos     { grid-area: photos; }
+  .hobbies-text       { grid-area: text; }
+  .bottom-photo       { grid-area: bottom; min-height: 220px; }
+
+  /* --- Get in touch --- */
+  .contact {
+    grid-template-columns: 1fr 1.6fr;
+    grid-template-areas:
+      "header header"
+      "details photo";
+  }
+  .contact-header  { grid-area: header; }
+  .contact-details { grid-area: details; align-self: end; }
+  .contact .side-photo { grid-area: photo; min-height: 380px; }
+}
+
+
+/* =====================================================
+   5. INTERACTIVE PARTS (inspired by the Bleach: Thousand-Year
+   Blood War website - top bar, full screen menu, smooth
+   scrolling, hover effects). All done with CSS only.
+   ===================================================== */
+
+
+/* ---------- Opening screen ---------- */
+.intro {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;      /* bukan 100vw, sebab zoom ubah vw */
+  height: 100%;     /* bukan 100vh */
+  background-color: var(--dark);
+  color: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: intro-hide 0.9s cubic-bezier(0.77, 0, 0.18, 1) 2s forwards;
+}
+
+@keyframes intro-hide {
+  to { transform: translateY(-100%); visibility: hidden; }
+}
+
+.intro p {
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 3rem;
+  letter-spacing: 4px;
+  animation: intro-text 1.6s ease both;
+}
+
+@keyframes intro-text {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ---------- Top bar ---------- */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background-color: var(--dark);
+  color: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 50;
+}
+
+.logo {
+  margin-left: auto;
+  margin-right: 24px;
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 1.4rem;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.menu-button {
+  position: relative;
+  display: block;
+  width: 44px;
+  height: 44px;
+}
+
+/* tiga garisan: 1 = atas, 2 = tengah, 3 = bawah */
+.menu-button span,
+.menu-close span {
+  position: absolute;
+  left: 6px;
+  width: 32px;
+  height: 2px;
+  background-color: var(--paper);
+  transition: transform 0.4s ease, opacity 0.3s ease, width 0.3s ease;
+}
+
+.menu-button span:nth-child(1),
+.menu-close span:nth-child(1) { top: 14px; }
+
+.menu-button span:nth-child(2),
+.menu-close span:nth-child(2) { top: 21px; }
+
+.menu-button span:nth-child(3),
+.menu-close span:nth-child(3) { top: 28px; }
+
+/* hover: garisan tengah jadi pendek */
+.menu-button:hover span:nth-child(2) {
+  width: 20px;
+}
+
+
+/* ---------- Full screen menu ---------- */
+.menu {
+  position: fixed;
+  inset: 0;
+  background-color: var(--dark);
+  color: var(--paper);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* hidden by default */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s;
+}
+
+/* :target = when the address ends with #menu, show it */
+.menu:target {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* bila menu terbuka, tiga garisan jadi X */
+
+.menu:target .menu-close span {
+  transition-delay: 0.15s;
+}
+
+.menu:target .menu-close span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu:target .menu-close span:nth-child(2) {
+  transform: scaleX(0);
+  opacity: 0;
+}
+
+.menu:target .menu-close span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.menu-close {
+  position: absolute;
+  top: 6px;
+  left: 20px;
+  width: 44px;
+  height: 44px;
+}
+
+.menu ul {
+  width: 90%;
+  max-width: 700px;
+}
+
+.menu li a {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 2.2rem;
+  text-decoration: none;
+  padding: 4px 12px;
+  border-bottom: 1px solid #444;
+  transition: background-color 0.25s, color 0.25s, padding-left 0.25s;
+}
+
+.menu li a span {
+  font-family: "Roboto Condensed", Arial, sans-serif;
+  font-size: 12px;
+}
+
+.menu li a .menu-text {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Hover: the row turns cream and slides a little */
+.menu li a:hover {
+  background-color: var(--paper);
+  color: var(--dark);
+  padding-left: 28px;
+}
+
+
+/* ---------- Back to top + Next links ---------- */
+.to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 44px;
+  height: 44px;
+  background-color: var(--dark);
+  color: var(--paper);
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 1.3rem;
+  z-index: 45;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.to-top:hover {
+  background-color: var(--paper);
+  color: var(--dark);
+}
+
+.next-link {
+  justify-self: end;
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  color: inherit;
+  text-decoration: none;
+  border: 1px solid currentColor;
+  padding: 2px 12px;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.next-link:hover {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+.dark .next-link:hover {
+  background-color: var(--paper);
+  color: var(--dark);
+}
+
+
+/* ---------- Hover effects ---------- */
+
+/* Photos zoom in slowly */
+.photo:hover {
+  transform: scale(1.02);
+}
+
+/* Steps in Experience / Education turn black when hovered */
+.steps article:hover {
+  background-color: var(--ink);
+  color: var(--paper);
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+/* Skills, hobbies and bullet rows */
+.skills-list li,
+.hobby-list li,
+.bullets li {
+  transition: padding-left 0.25s;
+}
+
+.skills-list li:hover,
+.hobby-list li:hover {
+  padding-left: 10px;
+}
+
+.bullets li:hover {
+  padding-left: 22px;
+}
+
+/* Circles turn solid */
+.circle:hover {
+  color: var(--paper);
+  background-color: var(--ink);
+}
+
+.dark .circle:hover {
+  color: var(--dark);
+  background-color: var(--paper);
+}
+
+/* Big titles move a little when hovered */
+.big-title:hover {
+  letter-spacing: 3px;
+}
+
+/* Contents links */
+.contents-list li:hover {
+  padding-left: 12px;
+  font-weight: 700;
+}
+
+/* Contact links */
+.contact-details a {
+  transition: letter-spacing 0.25s;
+}
+
+.contact-details a:hover {
+  letter-spacing: 1px;
+}
+
+
+/* People who turn off animations on their device get no movement */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .intro, .intro p { animation: none; display: none; }
+  main { animation: none; }
+  * { transition: none !important; }
+}
+
+/* Side dots only on wide screens */
+@media (min-width: 801px) {
+  .menu li a { font-size: 3rem; }
+}
+
+
+/* =====================================================
+   6. MULTI-PAGE EXTRAS (pages, clock, current menu link)
+   ===================================================== */
+
+/* Each page fades in when it opens (the animation is set on main, at the top) */
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* The menu link of the page you are on */
+.menu li a.current {
+  background-color: #333;
+}
+
+.menu li a.current:hover {
+  background-color: var(--paper);
+}
+
+/* Row at the bottom of each page with the NEXT PAGE link */
+.page-end {
+  display: flex;
+  justify-content: flex-end;
+  padding: 20px max(20px, calc((100% - 1100px) / 2));
+  border-top: 2px solid var(--ink);
+}
+
+.page-end .next-link {
+  font-size: 1rem;
+  padding: 6px 18px;
+  border-width: 2px;
+}
+
+/* --- Clock and time (home page) --- */
+.clock {
+  grid-template-columns: 1fr;
+  align-items: center;
+}
+
+.clock-time {
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 4.2rem;
+  line-height: 1;
+  letter-spacing: 2px;
+}
+
+.clock-date {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+.clock-side {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.clock-greeting {
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 1.3rem;
+}
+
+.clock-button {
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  background-color: transparent;
+  color: var(--paper);
+  border: 2px solid var(--paper);
+  padding: 6px 16px;
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.clock-button:hover {
+  background-color: var(--paper);
+  color: var(--dark);
+}
+
+@media (min-width: 801px) {
+  .clock {
+    grid-template-columns: 1fr auto;
+  }
+
+  .clock-time {
+    font-size: 8rem;
+  }
+
+  .clock-side {
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+  }
+}
+
+
+/* =====================================================
+   Butang tukar bahasa EN | BM (bar atas, semua page)
+   ===================================================== */
+.lang-switch {
+  display: flex;
+  gap: 6px;
+}
+
+.lang-switch button {
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  background-color: transparent;
+  color: var(--paper);
+  border: 2px solid var(--paper);
+  padding: 2px 10px;
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.lang-switch button:hover,
+.lang-switch button.active {
+  background-color: var(--paper);
+  color: var(--dark);
+}
+
+/* =====================================================
+   7. EXPERIENCE PHOTO PANELS (slide up)
+   Same idea as the full screen menu: hidden by default,
+   :target shows it when the address ends with #gallery-1 etc.
+   ===================================================== */
+
+/* ---------- Button inside each timeline card ---------- */
+.steps.four article {
+  position: relative;            /* so the clickable area stays inside the card */
+}
+
+.open-gallery {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+/* This invisible layer makes the WHOLE card clickable */
+.open-gallery::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* Small circle with three lines (same icon idea as the menu button) */
+.gallery-open-icon {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.gallery-open-icon span {
+  position: absolute;
+  left: 7px;
+  width: 14px;
+  height: 2px;
+  background-color: currentColor;
+  transition: width 0.3s ease;
+}
+
+.gallery-open-icon span:nth-child(1) { top: 8px; }
+.gallery-open-icon span:nth-child(2) { top: 13px; }
+.gallery-open-icon span:nth-child(3) { top: 18px; }
+
+/* Hover: the middle line becomes short, like the menu button */
+.steps.four article:hover .gallery-open-icon span:nth-child(2) {
+  width: 8px;
+}
+
+
+/* ---------- The panel that slides up ---------- */
+.gallery {
+  position: fixed;
+  inset: 0;
+  z-index: 55;                    /* above the top bar (50), below the menu (60) */
+  background-color: var(--dark);
+  color: var(--paper);
+  overflow-y: auto;               /* scroll inside the panel if there are many photos */
+  transform: translateY(100%);    /* waiting below the screen */
+  visibility: hidden;
+  transition: transform 0.7s cubic-bezier(0.77, 0, 0.18, 1), visibility 0.7s;
+}
+
+.gallery:target {
+  transform: translateY(0);       /* slide up into the screen */
+  visibility: visible;
+}
+
+/* Stop the page behind from scrolling while a panel is open */
+body:has(.gallery:target) {
+  overflow: hidden;
+}
+
+.gallery-inner {
+  display: grid;
+  gap: 20px;
+  padding: 20px max(20px, calc((100% - 1100px) / 2)) 40px;
+}
+
+.gallery-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--paper);
+  padding-bottom: 8px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.gallery-grid .photo {
+  min-height: 280px;
+}
+
+@media (min-width: 801px) {
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .gallery-grid .photo {
+    min-height: 420px;
+  }
+}
+
+/* Photos fade up one by one after the panel arrives */
+.gallery:target .photo {
+  animation: gallery-photo 0.6s ease backwards;
+}
+.gallery:target .photo:nth-child(1) { animation-delay: 0.5s; }
+.gallery:target .photo:nth-child(2) { animation-delay: 0.65s; }
+.gallery:target .photo:nth-child(3) { animation-delay: 0.8s; }
+
+@keyframes gallery-photo {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ---------- Close button (three lines turn into an X) ---------- */
+.gallery-close {
+  position: relative;
+  display: block;
+  width: 44px;
+  height: 44px;
+}
+
+.gallery-close span {
+  position: absolute;
+  left: 6px;
+  width: 32px;
+  height: 2px;
+  background-color: var(--paper);
+  transition: transform 0.4s ease, opacity 0.3s ease, width 0.3s ease;
+}
+
+.gallery-close span:nth-child(1) { top: 14px; }
+.gallery-close span:nth-child(2) { top: 21px; }
+.gallery-close span:nth-child(3) { top: 28px; }
+
+/* Wait until the panel has slid up, then the lines turn into an X */
+.gallery:target .gallery-close span {
+  transition-delay: 0.45s;
+}
+
+.gallery:target .gallery-close span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.gallery:target .gallery-close span:nth-child(2) {
+  transform: scaleX(0);
+  opacity: 0;
+}
+
+.gallery:target .gallery-close span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* =====================================================
+   8. EDUCATION SPLIT GALLERY
+   A photo strip hidden on the line between the cream and
+   black sections. It opens from the middle of the line.
+   ===================================================== */
+
+/* Hover: middle line of the icon becomes short (same as Experience) */
+.steps.list article:hover .gallery-open-icon span:nth-child(2) {
+  width: 8px;
+}
+
+/* So the top bar does not cover the section after scrolling back */
+#education,
+#experience {
+  scroll-margin-top: 56px;
+}
+
+
+/* ---------- The strip ---------- */
+.split-gallery {
+  --split-h: 320px;                 /* height when open (phone) */
+  height: 0;                        /* closed = no height, so only the line is seen */
+  overflow: hidden;                 /* hide anything outside the strip */
+  display: flex;
+  align-items: center;              /* KEY: content is centred, so it appears from the middle */
+  background-color: var(--ink);
+  color: var(--paper);
+  scroll-margin-top: 100px;         /* where the line stops when we jump to it */
+  transition: height 0.8s cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+.split-gallery:target {
+  height: var(--split-h);           /* open: the line splits apart */
+}
+
+.split-inner {
+  width: 100%;
+  height: var(--split-h);           /* always full size, only the strip grows */
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 12px;
+  padding: 16px max(20px, calc((100% - 1100px) / 2));
+}
+
+.split-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 2px solid var(--paper);
+}
+
+.split-top .label {
+  margin: 0;
+}
+
+/* Photos in one row. On phone you can swipe sideways. */
+.split-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 78%;
+  gap: 12px;
+  min-height: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;          /* hide the scrollbar: Firefox */
+  -ms-overflow-style: none;       /* hide the scrollbar: old Edge */
+  overflow-y: hidden;             /* no up-down scrolling at all */
+}
+
+.split-grid .photo {
+  height: 100%;
+  min-height: 0;
+  scroll-snap-align: start;
+}
+
+/* Photos fade in after the line has opened */
+.split-gallery:target .photo {
+  animation: split-photo 0.6s ease 0.5s backwards;
+}
+
+@keyframes split-photo {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Close button turns into an X after the strip has opened */
+.split-gallery:target .gallery-close span {
+  transition-delay: 0.5s;
+}
+
+.split-gallery:target .gallery-close span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.split-gallery:target .gallery-close span:nth-child(2) {
+  transform: scaleX(0);
+  opacity: 0;
+}
+
+.split-gallery:target .gallery-close span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (min-width: 801px) {
+  .split-gallery {
+    --split-h: 460px;
+  }
+  .split-grid {
+    grid-auto-columns: 1fr;         /* photos share the width equally */
+  }
+}
+
+/* Hide the scrollbar in the photo strip (swiping on phone still works) */
+.split-grid::-webkit-scrollbar {
+  display: none;                  /* Chrome, Edge, Safari */
+}
+
+/* =====================================================
+   10. GALLERY PAGE (mosaic + full size viewer)
+   ===================================================== */
+
+/* Same dark section, but the content stays at the top
+   (the last section normally spreads its content apart) */
+main > .section.photos-page {
+  align-content: start;
+}
+
+.mosaic-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  border-bottom: 2px solid var(--paper);
+  padding-bottom: 12px;
+}
+
+.mosaic-head .small-text {
+  max-width: 220px;
+  text-align: right;
+}
+
+
+/* ---------- Mosaic grid ---------- */
+.mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1fr;      /* phone: 2 columns */
+  grid-auto-rows: 160px;
+  grid-auto-flow: dense;               /* fills the gaps so no holes */
+  gap: 8px;
+}
+
+.t-tall { grid-row: span 2; }
+.t-wide { grid-column: span 2; }
+
+.tile {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  color: var(--paper);
+  text-decoration: none;
+  scroll-margin-top: 80px;             /* so the top bar does not cover it */
+  animation: tile-in 0.6s ease backwards;   /* tiles come in one by one (delays below) */
+}
+
+.tile .photo {
+  height: 100%;
+  min-height: 0;
+}
+
+/* Photos start black & white and dim, colour comes on hover.
+   (Do not add an inline filter to these images, it would win over this.) */
+.tile .photo img {
+  filter: grayscale(1) brightness(0.7);
+  transition: filter 0.5s ease;
+}
+
+.tile:hover .photo img,
+.tile:focus-visible .photo img {
+  filter: none;
+}
+
+.tile-no {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 1.1rem;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+.tile-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 8px 10px;
+  background-color: var(--ink);
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: transform 0.35s ease;
+}
+
+/* Only on devices with a mouse: the caption hides, then slides up on hover.
+   On a phone (no hover) it stays visible. */
+@media (hover: hover) {
+  .tile-cap {
+    transform: translateY(100%);
+  }
+  .tile:hover .tile-cap,
+  .tile:focus-visible .tile-cap {
+    transform: translateY(0);
+  }
+}
+
+/* The tiles come in one by one when the page opens */
+.tile:nth-child(2) { animation-delay: 0.08s; }
+.tile:nth-child(3) { animation-delay: 0.16s; }
+.tile:nth-child(4) { animation-delay: 0.24s; }
+.tile:nth-child(5) { animation-delay: 0.32s; }
+.tile:nth-child(6) { animation-delay: 0.40s; }
+.tile:nth-child(7) { animation-delay: 0.48s; }
+.tile:nth-child(8) { animation-delay: 0.56s; }
+
+@keyframes tile-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (min-width: 801px) {
+  .mosaic {
+    grid-template-columns: repeat(4, 1fr);   /* desktop: 4 columns */
+    grid-auto-rows: 230px;
+  }
+}
+
+
+/* ---------- Full size viewer ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 55;                         /* above top bar (50), below menu (60) */
+  background-color: var(--dark);
+  color: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 64px 12px 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0.5s;
+}
+
+.lightbox:target {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Stop the page behind from scrolling while a photo is open */
+body:has(.lightbox:target) {
+  overflow: hidden;
+}
+
+.lb-figure {
+  width: min(1000px, 100%);
+  display: grid;
+  gap: 10px;
+  transform: scale(1.04);
+  transition: transform 0.6s cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+.lightbox:target .lb-figure {
+  transform: scale(1);
+}
+
+.lb-figure .photo {
+  height: 70vh;
+  min-height: 0;
+  background: none;
+}
+
+/* contain = the whole photo is shown, nothing is cropped */
+.lb-figure .photo img {
+  object-fit: contain;
+}
+
+/* No zoom on hover inside the viewer */
+.lb-figure .photo:hover {
+  transform: none;
+}
+
+.lb-figure figcaption {
+  display: flex;
+  gap: 16px;
+  border-top: 2px solid var(--paper);
+  padding-top: 8px;
+  font-size: 12px;
+}
+
+.lb-figure figcaption b {
+  font-family: "Anton", Impact, sans-serif;
+  font-weight: 400;
+  font-size: 1rem;
+}
+
+/* Arrows */
+.lb-arrow {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  color: var(--paper);
+  text-decoration: none;
+  font-size: 1.2rem;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.lb-arrow:hover {
+  background-color: var(--paper);
+  color: var(--dark);
+}
+
+/* Close button: three lines turn into an X (same as the menu) */
+.lb-close {
+  position: absolute;
+  top: 6px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+}
+
+.lb-close span {
+  position: absolute;
+  left: 6px;
+  width: 32px;
+  height: 2px;
+  background-color: var(--paper);
+  transition: transform 0.4s ease, opacity 0.3s ease;
+}
+
+.lb-close span:nth-child(1) { top: 14px; }
+.lb-close span:nth-child(2) { top: 21px; }
+.lb-close span:nth-child(3) { top: 28px; }
+
+.lightbox:target .lb-close span {
+  transition-delay: 0.3s;
+}
+
+.lightbox:target .lb-close span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.lightbox:target .lb-close span:nth-child(2) {
+  transform: scaleX(0);
+  opacity: 0;
+}
+
+.lightbox:target .lb-close span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Phone: arrows move under the photo so the photo can be bigger */
+@media (max-width: 800px) {
+  .lightbox {
+    flex-wrap: wrap;
+    align-content: center;
+  }
+  .lb-figure {
+    order: 1;
+    width: 100%;
+  }
+  .lb-prev { order: 2; }
+  .lb-next { order: 3; }
+  .lb-figure .photo { height: 55vh; }
+}
+
+/* =====================================================
+   11. VIDEO IN THE GALLERY
+   ===================================================== */
+
+/* Video fills its box, the same way .photo img does */
+.photo video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-color: #000;
+}
+
+/* In the full size viewer the whole video is shown, nothing is cropped */
+.lb-figure .photo video {
+  object-fit: contain;
+}
+
+/* Small play icon in the middle of a video tile */
+.tile-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.35);
+  pointer-events: none;              /* clicks pass through to the tile */
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+/* The triangle is drawn with CSS borders */
+.tile-play::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: -9px 0 0 -6px;
+  border-style: solid;
+  border-width: 9px 0 9px 15px;
+  border-color: transparent transparent transparent var(--paper);
+}
+
+.tile:hover .tile-play {
+  background-color: var(--paper);
+  transform: scale(1.1);
+}
+
+.tile:hover .tile-play::before {
+  border-left-color: var(--ink);
+}
+
+/* =====================================================
+   12. HOBBIES: music player + guitar video frame
+   ===================================================== */
+
+.hobby-media {
+  display: grid;
+  grid-template-columns: 1fr;          /* phone: stacked */
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.music-player iframe {
+  display: block;
+  width: 100%;
+  height: 352px;                       /* use 152px for the slim version */
+  border: 0;
+}
+
+.hobby-media .tile {
+  height: 260px;
+}
+
+@media (min-width: 801px) {
+  .hobby-media {
+    grid-template-columns: 1fr 1fr;    /* desktop: player left, video right */
+  }
+  .hobby-media .tile {
+    height: 352px;                     /* same height as the player */
+  }
+}
+
+/* =====================================================
+   13. HOBBIES: the whole black music section opens
+   when the guitar hobby is clicked
+   ===================================================== */
+
+/* The hidden checkbox (kept in the page so the keyboard can reach it) */
+.music-checkbox {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Button inside hobby 02 ---------- */
+.hobby-list li.has-music {
+  position: relative;               /* keeps the clickable area inside this item */
+}
+
+.music-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+/* Makes the WHOLE hobby item clickable */
+.music-toggle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.music-icon {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.music-icon span {
+  position: absolute;
+  left: 7px;
+  width: 14px;
+  height: 2px;
+  background-color: currentColor;
+  transition: transform 0.4s ease, opacity 0.3s ease, width 0.3s ease;
+}
+
+.music-icon span:nth-child(1) { top: 8px; }
+.music-icon span:nth-child(2) { top: 13px; }
+.music-icon span:nth-child(3) { top: 18px; }
+
+/* Hover: the middle line becomes short (same as the other buttons) */
+.hobby-list li.has-music:hover .music-icon span:nth-child(2) {
+  width: 8px;
+}
+
+/* When the section is open, the three lines turn into an X */
+#music-toggle:checked ~ main .music-icon span:nth-child(1) {
+  transform: translateY(5px) rotate(45deg);
+}
+#music-toggle:checked ~ main .music-icon span:nth-child(2) {
+  transform: scaleX(0);
+  opacity: 0;
+}
+#music-toggle:checked ~ main .music-icon span:nth-child(3) {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+/* Keyboard users (Tab key) can see where they are */
+#music-toggle:focus-visible ~ main .music-toggle {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+
+/* ---------- The drawer: the whole black section ---------- */
+.media-drawer {
+  display: grid;
+  grid-template-rows: 0fr;          /* closed = height 0 (the black disappears too) */
+  visibility: hidden;               /* also stops the Tab key from entering it */
+  scroll-margin-top: 56px;          /* so the top bar does not cover it */
+  transition:
+    grid-template-rows 0.9s cubic-bezier(0.77, 0, 0.18, 1),
+    visibility 0s 0.9s;             /* hide AFTER the closing animation ends */
+}
+
+.drawer-inner {
+  min-height: 0;                    /* lets the row shrink all the way to 0 */
+  overflow: hidden;                 /* hides what is outside while it is small */
+}
+
+/* Open: the checkbox is ticked */
+#music-toggle:checked ~ main .media-drawer {
+  grid-template-rows: 1fr;          /* open = natural height of the section */
+  visibility: visible;
+  transition:
+    grid-template-rows 0.9s cubic-bezier(0.77, 0, 0.18, 1),
+    visibility 0s 0s;
+}
+
+
+/* =====================================================
+   14. HOBBIES PAGE: header + four hobby cards
+   Used only by hobbies.html (moved here from the page).
+   All class names start with hb-
+   ===================================================== */
+
+/* The section: header on top, four cards below, everything starts at the top */
+main > .section.hb {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-content: start;
+  min-height: 0;
+}
+
+/* ---------- Header: big title left, quote right ---------- */
+.hb-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px 24px;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 12px;
+}
+
+.hb-head .big-title {
+  margin: 0;
+}
+
+.hb-quote {
+  max-width: 260px;
+}
+
+.hb-quote p {
+  margin: 0;
+}
+
+/* ---------- Four cards ---------- */
+.hb-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;          /* phone: 2 x 2 */
+  gap: 8px;
+}
+
+.hb-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;                     /* every card has the same portrait shape */
+  overflow: hidden;
+  color: var(--paper);
+  background-color: var(--dark);
+  animation: hb-in 0.6s ease backwards;
+}
+
+.hb-card:nth-child(2) { animation-delay: 0.1s; }
+.hb-card:nth-child(3) { animation-delay: 0.2s; }
+.hb-card:nth-child(4) { animation-delay: 0.3s; }
+
+@keyframes hb-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* The photo fills the whole card */
+.hb-card .photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background-color: #33322f;               /* darker placeholder box */
+  color: #7d7b75;
+}
+
+/* Dark and black & white by default, colour on hover (same as the Gallery).
+   Do not add an inline filter to these images, it would win over this. */
+.hb-card .photo img {
+  filter: grayscale(1) brightness(0.65);
+  transition: filter 0.5s ease;
+}
+
+.hb-card:hover .photo img {
+  filter: none;
+}
+
+/* Big number, top left */
+.hb-no {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 2rem;
+  line-height: 1;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* Name of the hobby, bottom, on a dark fade so it is always readable */
+.hb-info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 48px 14px 14px;
+  background: linear-gradient(to top, rgba(17, 17, 17, 0.92), rgba(17, 17, 17, 0));
+  pointer-events: none;                    /* clicks go through to the card */
+}
+
+.hb-info h3 {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  opacity: 0.7;
+}
+
+.hb-info p {
+  margin: 2px 0 0;
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 1.15rem;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+/* ---------- The guitar card is a button (it opens the music) ---------- */
+.hb-music {
+  cursor: pointer;
+}
+
+.hb-listen {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* Hover: the middle line of the icon becomes short (same as the other buttons).
+   The three lines turning into an X is already in style.css (block 13 above). */
+.hb-music:hover .music-icon span:nth-child(2) {
+  width: 8px;
+}
+
+/* Keyboard users (Tab key) can see where they are */
+#music-toggle:focus-visible ~ main .hb-music {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+@media (min-width: 801px) {
+  .hb-grid {
+    grid-template-columns: repeat(4, 1fr); /* desktop: one row of four */
+    gap: 12px;
+  }
+  .hb-info p {
+    font-size: 1.4rem;
+  }
+}
+
+
+/* =====================================================
+   15. SITE MAP PAGE (Bleach TYBW theme)
+   Used only by sitemap.html. All class names start with sm-
+   ===================================================== */
+
+/* The section: header on top, cards below */
+main > .section.sm {
+  align-content: start;
+  gap: 28px;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;           /* the big slash must not make the page scroll sideways */
+}
+
+/* ---------- Header ---------- */
+.sm-head {
+  position: relative;
+  padding: 28px 0 20px;
+  border-bottom: 2px solid var(--paper);
+}
+
+/* Big title: SITE is solid white, MAP is only an outline */
+.sm-head .big-title {
+  font-size: clamp(4rem, 15vw, 9rem);
+  line-height: 0.9;
+  letter-spacing: 2px;
+  position: relative;
+  z-index: 1;
+}
+
+.sm-head .big-title .outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--paper);
+}
+
+/* The red diagonal slash across the header (this is the main design idea) */
+/* It covers the WHOLE section (top to bottom). clip-path cuts the box
+   into a thin slanted line: top is at 78%, bottom is at 62%.
+   Change those two numbers to move the line or make it more slanted. */
+.sm-slash {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--blood);
+  /* Blade shape: sharp point at the top, thick in the middle, sharp point at the bottom.
+     The 4 points are: top, middle-right, bottom, middle-left.
+     Top is at 78%, bottom is at 62%, the middle is 70% (half way).
+     Change 5px to make the blade thicker or thinner. */
+  clip-path: polygon(78% 0, calc(70% + 5px) 50%, 62% 100%, calc(70% - 5px) 50%);
+  transform-origin: top;
+  pointer-events: none;      /* clicks go through the line */
+  z-index: 0;                /* behind the cards and text */
+  /* Fast strike (0.5s) that starts quickly and slows at the end, like a sword cut */
+  animation: slash-in 0.5s cubic-bezier(0.1, 0.9, 0.2, 1) 0.3s backwards;
+}
+
+/* The blade strikes from top to bottom. It is white for a moment
+   (a flash of light), then turns red. */
+@keyframes slash-in {
+  0%   { transform: scaleY(0); background-color: var(--paper); }
+  70%  { transform: scaleY(1); background-color: var(--paper); }
+  100% { transform: scaleY(1); background-color: var(--blood); }
+}
+
+/* Header, cards and contact stay above the line */
+.sm-head,
+.sm-grid,
+.sm-contact {
+  position: relative;
+  z-index: 1;
+}
+
+/* Big Japanese word behind the title ("map"). Only for the look. */
+.sm-kanji {
+  position: absolute;
+  right: 0;
+  bottom: 8px;
+  font-family: "Yu Mincho", "MS Mincho", "Noto Serif JP", serif;
+  font-size: clamp(2rem, 6vw, 4rem);
+  line-height: 1;
+  letter-spacing: 6px;
+  opacity: 0.85;
+  writing-mode: vertical-rl;
+  z-index: 1;
+}
+
+.sm-note {
+  max-width: 460px;
+  margin-top: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- LED ticker: moving text like a digital advertisement board ----------
+   How it works:
+   .sm-ticker       = the dark board with a thin frame (it flickers now and then)
+   .sm-ticker-view  = the window where the text is seen (the glitch lives here)
+   .sm-ticker-track = one long strip with the same sentence TWICE. It slides left by
+                      exactly one copy, then starts again, so the loop never jumps.
+   ::after          = a grid of tiny round holes on top, so the letters look like LED dots.
+   The numbers are chosen to fit together: one dot = 3px, the font is 24px
+   (8 dots), the board is 54px high inside (18 dots), and the strip moves
+   3px (one dot) per step, like a real LED board. */
+.sm-ticker {
+  --led: #e97f0ef5;                              /* LED colour (amber) */
+  --glow: 0 0 6px rgba(243, 142, 41, 0.84);
+  --dot: 3px;                                  /* size of one LED dot */
+  position: relative;
+  z-index: 1;                                  /* above the red slash */
+  height: 60px;
+  border: 3px solid #2b3040;
+  border-radius: 10px;
+  background-color: #090c14;
+  box-shadow: inset 0 0 16px #000;
+  overflow: hidden;
+  animation: sm-flicker 11s steps(1, end) infinite;
+}
+
+.sm-ticker-view {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-size: 24px;
+  line-height: 24px;
+  color: var(--led);
+  text-shadow: var(--glow);
+  animation: sm-glitch 7s steps(1, end) infinite;
+}
+
+.sm-ticker-track {
+  display: flex;
+  flex-shrink: 0;
+  width: 2640px;                               /* two copies of 4200px */
+  animation: sm-ticker-run 42s steps(1400, end) infinite;   /* 4200px / 1400 steps = 3px per step */
+}
+
+.sm-ticker-text {
+  flex: 0 0 1320px;                            /* both copies have exactly the same width */
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* The LED grid: dark everywhere except a tiny round hole in each cell,
+   plus faint horizontal lines like a screen */
+.sm-ticker::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;                        /* clicks go through */
+  background:
+    radial-gradient(circle at center, transparent 1.1px, rgba(3, 5, 10, 0.92) 1.7px) 0 0 / var(--dot) var(--dot),
+    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 4px);
+}
+
+/* Slow down for reading: the board pauses when the mouse is on it */
+.sm-ticker:hover .sm-ticker-track {
+  animation-play-state: paused;
+}
+
+/* The strip slides left by one copy, then the loop starts again */
+@keyframes sm-ticker-run {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-1320px); }
+}
+
+/* Glitch: most of the time nothing happens. Then for about half a second the
+   text jumps sideways, splits into red and blue, and is cut into slices.
+   steps(1) = no smooth in-between frames, every change is a hard jump. */
+@keyframes sm-glitch {
+  0%, 84%, 100% { transform: none; clip-path: none; opacity: 1; text-shadow: var(--glow); }
+  85% { transform: translateX(-9px) skewX(12deg); clip-path: none; opacity: 1; text-shadow: -4px 0 #ff2a3d, 4px 0 #29e6ff; }
+  86% { transform: translateX(6px); clip-path: inset(0 0 55% 0); opacity: 1; text-shadow: 4px 0 #ff2a3d, -4px 0 #29e6ff; }
+  87% { transform: translateX(-3px) skewX(-14deg); clip-path: inset(45% 0 0 0); opacity: 1; text-shadow: -3px 0 #ff2a3d, 3px 0 #29e6ff; }
+  88% { transform: none; clip-path: inset(30% 0 35% 0); opacity: 0.5; text-shadow: var(--glow); }
+  89% { transform: translateX(12px); clip-path: none; opacity: 1; text-shadow: 3px 0 #ff2a3d, -3px 0 #29e6ff; }
+  90% { transform: none; clip-path: none; opacity: 0.25; text-shadow: var(--glow); }
+  91% { transform: none; clip-path: none; opacity: 1; text-shadow: var(--glow); }
+}
+
+/* The whole board flickers brightly now and then (a different timer from the glitch,
+   so the two sometimes happen together and sometimes apart) */
+@keyframes sm-flicker {
+  0%, 61%, 100% { filter: none; }
+  62% { filter: brightness(1.9); }
+  63% { filter: brightness(0.45); }
+  64% { filter: brightness(1.5); }
+  65% { filter: none; }
+}
+
+/* ---------- Cards (one card = one page) ---------- */
+.sm-grid {
+  display: grid;
+  grid-template-columns: 1fr;               /* phone: one column */
+  gap: 10px;
+}
+
+.sm-card {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--paper);
+  padding: 16px 18px 18px;
+  background-color: transparent;
+  transition: color 0.35s ease;
+}
+
+/* White wipe that slides in from the left on hover (like a sword cut) */
+.sm-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -20%;
+  width: 140%;
+  background-color: var(--paper);
+  transform: translateX(-110%) skewX(-24deg);
+  transition: transform 0.45s cubic-bezier(0.77, 0, 0.18, 1);
+  z-index: 0;
+}
+
+.sm-card:hover::before,
+.sm-card:focus-within::before {
+  transform: translateX(0) skewX(-24deg);
+}
+
+.sm-card:hover,
+.sm-card:focus-within {
+  color: var(--ink);
+}
+
+/* Everything inside the card stays above the white wipe */
+.sm-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Page number: outline only, turns red on hover */
+.sm-no {
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 3.4rem;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px currentColor;
+  transition: color 0.35s ease, -webkit-text-stroke-color 0.35s ease;
+}
+
+.sm-card:hover .sm-no,
+.sm-card:focus-within .sm-no {
+  color: var(--blood);
+  -webkit-text-stroke-color: var(--blood);
+}
+
+/* Page name (it is a link to the page) */
+.sm-card h3 {
+  margin-top: 4px;
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+
+.sm-card h3 a {
+  text-decoration: none;
+}
+
+/* Makes the WHOLE card clickable, so it is easy to tap on a phone */
+.sm-card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+/* Links to parts inside the page. They sit above the big link. */
+.sm-sub {
+  margin-top: 12px;
+  border-top: 1px solid currentColor;
+}
+
+.sm-sub li {
+  position: relative;
+  z-index: 3;
+  border-bottom: 1px solid currentColor;
+}
+
+.sm-sub a {
+  display: block;
+  padding: 5px 0 5px 14px;
+  font-size: 12px;
+  text-decoration: none;
+  position: relative;
+}
+
+/* Small square dot (same style as .bullets in style.css) */
+.sm-sub a::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 13px;
+  width: 4px;
+  height: 4px;
+  background-color: currentColor;
+}
+
+.sm-sub a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--blood);
+  text-decoration-thickness: 2px;
+}
+
+/* The card of the page you are on now */
+.sm-card.here {
+  border-color: var(--blood);
+}
+
+.sm-card.here .sm-here-tag {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 2px 8px;
+  background-color: var(--blood);
+  color: var(--paper);
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+}
+
+/* Keyboard users (Tab key) can see where they are */
+.sm-card a:focus-visible {
+  outline: 2px solid var(--blood);
+  outline-offset: 2px;
+}
+
+/* ---------- Contact strip at the bottom ---------- */
+.sm-contact {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  border-top: 2px solid var(--paper);
+  padding-top: 16px;
+}
+
+.sm-contact a {
+  text-decoration: underline;
+  text-decoration-color: var(--blood);
+  text-decoration-thickness: 2px;
+}
+
+.sm-contact .big-title {
+  font-size: 1.8rem;
+}
+
+/* People who do not like animation: turn it off */
+@media (prefers-reduced-motion: reduce) {
+  .sm-slash { animation: none; }
+  .sm-card::before { transition: none; }
+  .sm-ticker, .sm-ticker-view, .sm-ticker-track { animation: none; }
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 801px) {
+  .sm-grid {
+    grid-template-columns: repeat(4, 1fr);  /* desktop: four cards in a row */
+    gap: 12px;
+  }
+  .sm-contact {
+    grid-template-columns: repeat(4, 1fr);   /* email, location, Instagram, TikTok in one row */
+    gap: 16px 32px;
+  }
+  .sm-contact .big-title {
+    grid-column: 1 / -1;                     /* the title takes the full top row */
+  }
+}

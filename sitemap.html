@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-ms="Peta Laman | FAIZSHAKIF">Site Map | FAIZSHAKIF</title>
+
+  <!-- Fonts from Google Fonts: Anton (big headings) + Roboto Condensed (small text)
+       + Press Start 2P (pixel font for the LED ticker, this page only) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Press+Start+2P&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- One CSS file is shared by ALL pages -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="top">
+
+  <!-- ==================== TOP BAR (same on every page) ==================== -->
+  <header class="topbar">
+    <a class="menu-button" href="#menu" aria-label="Open menu"><span></span><span></span><span></span></a>
+    <a class="logo" href="index.html">FAIZSHAKIF</a>
+    <div class="lang-switch">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="ms">BM</button>
+    </div>
+  </header>
+
+  <!-- ==================== FULL SCREEN MENU (same on every page) ==================== -->
+  <nav class="menu" id="menu">
+    <a class="menu-close" href="#top" aria-label="Close menu"><span></span><span></span><span></span></a>
+    <ul>
+      <li><a href="index.html"><span>00</span><span class="menu-text" data-ms="UTAMA">HOME</span></a></li>
+      <li><a href="about.html"><span>01</span><span class="menu-text" data-ms="TENTANG SAYA">ABOUT ME</span></a></li>
+      <li><a href="experience.html"><span>02</span><span class="menu-text" data-ms="PENGALAMAN">EXPERIENCE</span></a></li>
+      <li><a href="education.html"><span>03</span><span class="menu-text" data-ms="PENDIDIKAN">EDUCATION</span></a></li>
+      <li><a href="skills.html"><span>04</span><span class="menu-text" data-ms="KEMAHIRAN">SKILLS</span></a></li>
+      <li><a href="hobbies.html"><span>05</span><span class="menu-text" data-ms="HOBI">HOBBIES</span></a></li>
+      <li><a href="gallery.html"><span>06</span><span class="menu-text" data-ms="GALERI">GALLERY</span></a></li>
+      <li><a href="sitemap.html" class="current"><span>07</span><span class="menu-text" data-ms="PETA LAMAN">SITE MAP</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- Back to top button -->
+  <a class="to-top" href="#top" title="Back to top">&uarr;</a>
+
+  <!-- ==================== PAGE CONTENT (everything between the menu and the footer) ==================== -->
+  <main>
+    <!-- ==================== SITE MAP ==================== -->
+    <section class="section dark sm" id="sitemap">
+
+      <!-- ==================== HEADER ==================== -->
+      <div class="sm-head">
+        <!-- Big title (first word solid, second word outline) -->
+        <h2 class="big-title" data-ms='PETA<br><span class="outline">LAMAN</span>'>SITE<br><span class="outline">MAP</span></h2>
+        <!-- Japanese word for map (decoration only) -->
+        <p class="sm-kanji" aria-hidden="Bravery">勇気</p>
+        <!-- Short explanation -->
+        <p class="small-text sm-note" data-ms="Semua halaman dalam website ini di satu tempat. Klik mana-mana kad untuk membuka halaman, atau klik bahagian kecil di bawahnya untuk terus ke situ.">
+          Every page of this website in one place. Click a card to open the page, or click a small link under it to jump straight to that part.
+        </p>
+      </div>
+
+      <!-- ==================== LED TICKER (moving text board) ====================
+           The same sentence is written TWICE on purpose: the strip slides left by one
+           copy and then starts again, so the loop never jumps. The second copy is hidden
+           from screen readers (aria-hidden). Both have data-ms so EN / BM works. -->
+      <div class="sm-ticker" role="marquee" aria-label="Moving information board">
+        <div class="sm-ticker-view">
+          <div class="sm-ticker-track">
+            <span class="sm-ticker-text" data-ms="PETA LAMAN _ SHAH FAIZ _ KLIK MANA-MANA KAD UNTUK BUKA HALAMAN ">SITE MAP _ SHAH FAIZ _ CLICK ANY CARD TO OPEN A PAGE </span>
+            <span class="sm-ticker-text" aria-hidden="true" data-ms="PETA LAMAN  _ SHAH FAIZ _ KLIK MANA-MANA KAD UNTUK BUKA HALAMAN ">SITE MAP _ SHAH FAIZ _ CLICK ANY CARD TO OPEN A PAGE </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== CARDS ====================
+           One card = one page. The small links under each card use
+           the id of each section (for example about.html#details). -->
+      <div class="sm-grid">
+
+        <!-- Card 00 - Home -->
+        <article class="sm-card">
+          <p class="sm-no">00</p>
+          <h3><a href="index.html" data-ms="UTAMA">HOME</a></h3>
+          <ul class="sm-sub">
+            <li><a href="index.html#cover" data-ms="Muka depan">Cover</a></li>
+            <li><a href="index.html#clock" data-ms="Jam Malaysia">Malaysia clock</a></li>
+            <li><a href="index.html#contents" data-ms="Kandungan">Contents</a></li>
+          </ul>
+        </article>
+
+        <!-- Card 01 - About me -->
+        <article class="sm-card">
+          <p class="sm-no">01</p>
+          <h3><a href="about.html" data-ms="TENTANG SAYA">ABOUT ME</a></h3>
+          <ul class="sm-sub">
+            <li><a href="about.html#about" data-ms="Penerangan &amp; butiran">Description &amp; details</a></li>
+          </ul>
+        </article>
+
+        <!-- Card 02 - Experience -->
+        <article class="sm-card">
+          <p class="sm-no">02</p>
+          <h3><a href="experience.html" data-ms="PENGALAMAN">EXPERIENCE</a></h3>
+          <ul class="sm-sub">
+            <li><a href="experience.html#experience" data-ms="Ringkasan 2023 - 2026">Summary 2023 - 2026</a></li>
+            <li><a href="experience.html#job" data-ms="Latihan industri MAIWP">MAIWP internship</a></li>
+          </ul>
+        </article>
+
+        <!-- Card 03 - Education -->
+        <article class="sm-card">
+          <p class="sm-no">03</p>
+          <h3><a href="education.html" data-ms="PENDIDIKAN">EDUCATION</a></h3>
+          <ul class="sm-sub">
+            <li><a href="education.html#education" data-ms="Perjalanan pendidikan">Education timeline</a></li>
+            <li><a href="education.html#institution" data-ms="UiTM Segamat">UiTM Segamat</a></li>
+          </ul>
+        </article>
+
+        <!-- Card 04 - Skills -->
+        <article class="sm-card">
+          <p class="sm-no">04</p>
+          <h3><a href="skills.html" data-ms="KEMAHIRAN">SKILLS</a></h3>
+          <ul class="sm-sub">
+            <li><a href="skills.html#skills" data-ms="Kemahiran teknikal">Technical skills</a></li>
+            <li><a href="skills.html#communication" data-ms="Kemahiran komunikasi">Communication skills</a></li>
+          </ul>
+        </article>
+
+        <!-- Card 05 - Hobbies -->
+        <article class="sm-card">
+          <p class="sm-no">05</p>
+          <h3><a href="hobbies.html" data-ms="HOBI">HOBBIES</a></h3>
+          <ul class="sm-sub">
+            <li><a href="hobbies.html#hobbies" data-ms="Empat hobi saya">My four hobbies</a></li>
+            <li><a href="hobbies.html#hobby-media" data-ms="Muzik &amp; guitar">Music &amp; guitar</a></li>
+          </ul>
+        </article>
+
+        <!-- Card 06 - Gallery -->
+        <article class="sm-card">
+          <p class="sm-no">06</p>
+          <h3><a href="gallery.html" data-ms="GALERI">GALLERY</a></h3>
+          <ul class="sm-sub">
+            <li><a href="gallery.html#gallery" data-ms="Gambar &amp; video">Photos &amp; videos</a></li>
+          </ul>
+        </article>
+
+        <!-- The page you are on now -->
+        <article class="sm-card here">
+          <p class="sm-no">07</p>
+          <h3><a href="sitemap.html" data-ms="PETA LAMAN">SITE MAP</a></h3>
+          <ul class="sm-sub">
+            <li><a href="#sitemap" data-ms="Semua halaman">All pages</a></li>
+            <li><a href="#contact" data-ms="Maklumat perhubungan">Contact info</a></li>
+          </ul>
+          <span class="sm-here-tag" data-ms="ANDA DI SINI">YOU ARE HERE</span>
+        </article>
+
+      </div>
+
+      <!-- ==================== CONTACT INFO (moved here from the old Contact page) ==================== -->
+      <div class="sm-contact" id="contact">
+        <h2 class="big-title" data-ms="HUBUNGI SAYA">GET IN TOUCH</h2>
+        <div>
+          <p class="label" data-ms="E-MEL">EMAIL</p>
+          <p class="small-text"><a href="mailto:faizshakif214@gmail.com">faizshakif214@gmail.com</a></p>
+        </div>
+        <div>
+          <p class="label" data-ms="LOKASI">LOCATION</p>
+          <p class="small-text">Kepong, Kuala Lumpur</p>
+        </div>
+        <div>
+          <p class="label">INSTAGRAM</p>
+          <p class="small-text"><a href="https://www.instagram.com/shahfaiz._/" target="_blank" rel="noopener">@shahfaiz._</a></p>
+        </div>
+        <div>
+          <p class="label">TIKTOK</p>
+          <p class="small-text"><a href="https://www.tiktok.com/@barliii._" target="_blank" rel="noopener">@barliii._</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== NEXT PAGE LINK (bottom of the page) ==================== -->
+    <div class="page-end">
+      <a class="next-link" href="index.html" data-ms="HALAMAN SETERUSNYA: KEMBALI KE UTAMA &rarr;">NEXT PAGE: BACK TO HOME &rarr;</a>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER (same on every page) ==================== -->
+  <footer>
+    <p data-ms="&copy; 2026 SHAH FAIZ. Tugasan IMD318 - UiTM.">&copy; 2026 SHAH FAIZ. IMD318 Assignment - UiTM.</p>
+  </footer>
+
+  <!-- JavaScript: language switch EN / BM (all pages) -->
+  <script src="lang.js"></script>
+</body>
+</html>

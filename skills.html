@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-ms="Kemahiran | FAIZSHAKIF">Skills | FAIZSHAKIF</title>
+
+  <!-- Fonts from Google Fonts: Anton (big headings) + Roboto Condensed (small text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- One CSS file is shared by ALL pages -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="top">
+
+  <!-- ==================== TOP BAR (same on every page) ==================== -->
+  <header class="topbar">
+    <a class="menu-button" href="#menu" aria-label="Open menu"><span></span><span></span><span></span></a>
+    <a class="logo" href="index.html">FAIZSHAKIF</a>
+    <div class="lang-switch">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="ms">BM</button>
+    </div>
+  </header>
+
+  <!-- ==================== FULL SCREEN MENU (same on every page) ====================
+       The MENU button links to "#menu". CSS shows this box only when the
+       address ends with #menu. Each link opens another PAGE. -->
+  <nav class="menu" id="menu">
+    <a class="menu-close" href="#top" aria-label="Close menu"><span></span><span></span><span></span></a>
+    <ul>
+      <li><a href="index.html"><span>00</span><span class="menu-text" data-ms="UTAMA">HOME</span></a></li>
+      <li><a href="about.html"><span>01</span><span class="menu-text" data-ms="TENTANG SAYA">ABOUT ME</span></a></li>
+      <li><a href="experience.html"><span>02</span><span class="menu-text" data-ms="PENGALAMAN">EXPERIENCE</span></a></li>
+      <li><a href="education.html"><span>03</span><span class="menu-text" data-ms="PENDIDIKAN">EDUCATION</span></a></li>
+      <li><a href="skills.html" class="current"><span>04</span><span class="menu-text" data-ms="KEMAHIRAN">SKILLS</span></a></li>
+      <li><a href="hobbies.html"><span>06</span><span class="menu-text" data-ms="HOBI">HOBBIES</span></a></li>
+      <li><a href="gallery.html"><span>05</span><span class="menu-text" data-ms="GALERI">GALLERY</span></a></li>
+      <li><a href="sitemap.html"><span>07</span><span class="menu-text" data-ms="Peta Halaman">SITEMAP</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- Back to top button -->
+  <a class="to-top" href="#top" title="Back to top">&uarr;</a>
+
+  <!-- ==================== PAGE CONTENT (everything between the menu and the footer) ==================== -->
+  <main>
+    <!-- ==================== TECHNICAL SKILLS ==================== -->
+    <section class="section skills" id="skills">
+      <!-- Skills list with percentages -->
+      <div class="skills-list">
+        <p class="label" data-ms="KEMAHIRAN">SKILLS</p>
+        <ul>
+          <li><span>HTML</span><span>60%</span></li>
+          <li><span>CSS</span><span>50%</span></li>
+          <li><span>Microsoft Word</span><span>80%</span></li>
+          <li><span data-ms="Menyunting Poster & Video">Editing Posters & Video</span><span>90%</span></li>
+          <li><span data-ms="Cepat Belajar & Beradaptasi">Quick Learner & Adaptation</span><span>90%</span></li>
+          <li><span data-ms="Pereka bentuk dalaman">Interior Designing</span><span>90%</span></li>
+        </ul>
+        <p class="label">faizshakif214@gmail.com</p>
+      </div>
+
+      <!-- Side photo -->
+      <div class="photo side-photo"><img src="images/skills.jpg" alt="Editing" style="object-position: center 20%;" style="filter: brightness(0.4);"></div>
+
+      <!-- Big title -->
+      <h2 class="big-title" data-ms='KEMAHIRAN <span class="right">TEKNIKAL</span>'>TECHNICAL <span class="right">SKILLS</span></h2>
+    </section>
+
+    <!-- ==================== COMMUNICATION SKILLS ==================== -->
+    <section class="section communication" id="communication">
+      <!-- Big title -->
+      <h2 class="big-title" data-ms="KEMAHIRAN<br>KOMUNIKASI">COMMUNICATION<br>SKILLS</h2>
+      <!-- Side photo -->
+      <div class="photo side-photo"><img src="images/skills1.jpg" alt="interviewing with foreigner"></div>
+
+      <!-- Row: circle, title and years -->
+      <div class="job-title-row">
+        <p class="circle">C</p>
+        <h3 data-ms="KEMAHIRAN KOMUNIKASI">COMMUNICATION SKILLS</h3>
+        <h3>2023 - 2026</h3>
+      </div>
+
+      <!-- Languages: left = mother tongue, right = other languages -->
+      <div class="two-columns">
+        <!-- Mother tongue -->
+        <div>
+          <h3 class="sub-heading" data-ms="Bahasa ibunda">Mother tongue(s)</h3>
+          <ul class="bullets">
+            <li>Bahasa Melayu</li>
+          </ul>
+        </div>
+        <!-- Other languages -->
+        <div>
+          <h3 class="sub-heading" data-ms="Bahasa lain">Other language(s)</h3>
+          <ul class="bullets">
+            <li data-ms="Bahasa Inggeris">English</li>
+            <li data-ms="Bahasa Arab">Arabic language</li>
+            <li data-ms="Bahasa Jepun">Japanese language</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== NEXT PAGE LINK (bottom of the page) ==================== -->
+    <div class="page-end">
+      <a class="next-link" href="hobbies.html" data-ms="HALAMAN SETERUSNYA: HOBI &rarr;">NEXT PAGE: HOBBY &rarr;</a>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER (same on every page) ==================== -->
+  <footer>
+    <p data-ms="&copy; 2026 SHAH FAIZ. Tugasan IMD318 - UiTM.">&copy; 2026 SHAH FAIZ. IMD318 Assignment - UiTM.</p>
+  </footer>
+
+  <!-- JavaScript: language switch EN / BM (all pages) -->
+  <script src="lang.js"></script>
+</body>
+</html>

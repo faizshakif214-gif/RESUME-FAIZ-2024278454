@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-ms="Hobi | FAIZSHAKIF">Hobbies | FAIZSHAKIF</title>
+
+  <!-- Fonts from Google Fonts: Anton (big headings) + Roboto Condensed (small text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- One CSS file is shared by ALL pages -->
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body id="top">
+
+  <!-- ==================== TOP BAR (same on every page) ==================== -->
+  <header class="topbar">
+    <a class="menu-button" href="#menu" aria-label="Open menu"><span></span><span></span><span></span></a>
+    <a class="logo" href="index.html">FAIZSHAKIF</a>
+    <div class="lang-switch">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="ms">BM</button>
+    </div>
+  </header>
+
+  <!-- ==================== FULL SCREEN MENU (same on every page) ==================== -->
+  <nav class="menu" id="menu">
+    <a class="menu-close" href="#top" aria-label="Close menu"><span></span><span></span><span></span></a>
+    <ul>
+      <li><a href="index.html"><span>00</span><span class="menu-text" data-ms="UTAMA">HOME</span></a></li>
+      <li><a href="about.html"><span>01</span><span class="menu-text" data-ms="TENTANG SAYA">ABOUT ME</span></a></li>
+      <li><a href="experience.html"><span>02</span><span class="menu-text" data-ms="PENGALAMAN">EXPERIENCE</span></a></li>
+      <li><a href="education.html"><span>03</span><span class="menu-text" data-ms="PENDIDIKAN">EDUCATION</span></a></li>
+      <li><a href="skills.html"><span>04</span><span class="menu-text" data-ms="KEMAHIRAN">SKILLS</span></a></li>
+      <li><a href="hobbies.html" class="current"><span>05</span><span class="menu-text" data-ms="HOBI">HOBBIES</span></a></li>
+      <li><a href="gallery.html"><span>06</span><span class="menu-text" data-ms="GALERI">GALLERY</span></a></li>
+      <li><a href="sitemap.html"><span>07</span><span class="menu-text" data-ms="PETA HALAMAN">SITEMAP</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- Back to top button -->
+  <a class="to-top" href="#top" title="Back to top">&uarr;</a>
+
+  <!-- Hidden switch: the guitar card toggles it, CSS opens the black music section -->
+  <input type="checkbox" id="music-toggle" class="music-checkbox" aria-label="Open music section">
+
+  <!-- ==================== PAGE CONTENT (everything between the menu and the footer) ==================== -->
+  <main>
+    <!-- ==================== HOBBIES: header + four cards ==================== -->
+    <section class="section hb" id="hobbies">
+      <!-- Header: big title + quote -->
+      <div class="hb-head">
+        <h2 class="big-title" data-ms="HOBI">HOBBIES</h2>
+        <div class="hb-quote">
+          <p class="label" data-ms="PENERANGAN">DESCRIPTION</p>
+          <p class="small-text" data-ms="One life Live it right now.">"One life Live it right now."</p>
+        </div>
+      </div>
+
+      <!-- To use your own photo, replace <div class="photo">Photo</div> with:
+           <div class="photo"><img src="hobby-novel.jpg" alt="Reading a novel"></div> -->
+      <div class="hb-grid">
+
+        <!-- Card 01 - Reading a novel -->
+        <article class="hb-card">
+          <div class="photo"><img src="images/hobby(4).jpg" alt="Favourite Novel"></div>
+          <span class="hb-no">01</span>
+          <div class="hb-info">
+            <h3 data-ms="HOBI 01">HOBBY 01</h3>
+            <p data-ms="Membaca Novel">Reading A Novel</p>
+          </div>
+        </article>
+
+        <!-- This card is a <label>: clicking it ticks the hidden checkbox -->
+        <label class="hb-card hb-music" for="music-toggle">
+          <div class="photo"><img src="images/hobby(1).jpg" alt="With My Guitar"></div>
+          <span class="hb-no">02</span>
+          <span class="hb-listen">
+            <span class="music-icon"><span></span><span></span><span></span></span>
+            <span data-ms="DENGAR MUZIK">LISTEN</span>
+          </span>
+          <div class="hb-info">
+            <h3 data-ms="HOBI 02">HOBBY 02</h3>
+            <p data-ms="Bermain Guitar">Playing Guitar</p>
+          </div>
+        </label>
+
+        <!-- Card 03 - Playing badminton -->
+        <article class="hb-card">
+          <div class="photo"><img src="images/hobby(3).jpg" alt="at uitm court"></div>
+          <span class="hb-no">03</span>
+          <div class="hb-info">
+            <h3 data-ms="HOBI 03">HOBBY 03</h3>
+            <p data-ms="Bermain Badminton">Playing Badminton</p>
+          </div>
+        </article>
+
+        <!-- Card 04 - Hiking -->
+        <article class="hb-card">
+          <div class="photo"><img src="images/hobby(2).jpg" alt="With the boys"></div>
+          <span class="hb-no">04</span>
+          <div class="hb-info">
+            <h3 data-ms="HOBI 04">HOBBY 04</h3>
+            <p data-ms="Mendaki Bukit/Gunung">Hiking</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ==================== MUSIC + GUITAR VIDEO (closed until the guitar card is clicked) ==================== -->
+    <div class="media-drawer" id="hobby-media">
+      <div class="drawer-inner">
+        <section class="section dark photos-page">
+          <!-- Title and short text -->
+          <div class="mosaic-head">
+            <h2 class="big-title" data-ms="MUZIK">MUSIC</h2>
+            <p class="small-text" data-ms="Lagu yang sentiasa saya dengar, dan saya bermain guitar.">The songs I keep on repeat, and me on guitar.</p>
+          </div>
+
+          <!-- Player on the left, guitar video on the right -->
+          <div class="hobby-media">
+            <!-- Spotify player: replace TRACK_ID with your own song (see Share > Embed track) -->
+            <div class="music-player">
+              <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/0e4u0sFRGxHL4U2iFBrUvZ?utm_source=generator&si=a8f16c41604e4d63" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+
+            <!-- Guitar video frame: only a poster here, the video plays in the viewer below -->
+            <a class="tile" id="tile-1" href="#photo-1">
+              <div class="photo"><img src="images/hobby(1).jpg" alt="Playing guitar"></div>
+              <span class="tile-play" aria-hidden="true"></span>
+              <span class="tile-no">02</span>
+              <span class="tile-cap" data-ms="Bermain Guitar">Playing Guitar</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ==================== NEXT PAGE LINK (bottom of the page) ==================== -->
+    <div class="page-end">
+      <a class="next-link" href="gallery.html" data-ms="HALAMAN SETERUSNYA: GALERI &rarr;">NEXT PAGE: GALLERY &rarr;</a>
+    </div>
+  </main>
+
+  <!-- ==================== FULL SIZE VIDEO VIEWER (outside <main> on purpose) ==================== -->
+  <div class="lightbox" id="photo-1">
+    <a class="lb-close" href="#tile-1" aria-label="Close video"><span></span><span></span><span></span></a>
+    <figure class="lb-figure">
+      <div class="photo">
+        <video src="images/videos-hobbies.mp4" poster="images/hobby(1).jpg" controls playsinline preload="none"></video>
+      </div>
+      <figcaption><b>02</b> <span data-ms="Bermain Guitar">Playing Guitar</span></figcaption>
+    </figure>
+  </div>
+
+  <!-- ==================== FOOTER (same on every page) ==================== -->
+  <footer>
+    <p data-ms="&copy; 2026 SHAH FAIZ. Tugasan IMD318 - UiTM.">&copy; 2026 SHAH FAIZ. IMD318 Assignment - UiTM.</p>
+  </footer>
+
+  <!-- JavaScript: language switch EN / BM (all pages) -->
+  <script src="lang.js"></script>
+  <!-- JavaScript: plays the video when its viewer opens -->
+  <script src="gallery.js"></script>
+  <!-- JavaScript: scrolls down when the music section opens -->
+  <script src="hobbies.js"></script>
+</body>
+</html>

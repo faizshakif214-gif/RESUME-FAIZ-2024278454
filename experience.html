@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-ms="Pengalaman | FAIZSHAKIF">Experience | FAIZSHAKIF</title>
+
+  <!-- Fonts from Google Fonts: Anton (big headings) + Roboto Condensed (small text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- One CSS file is shared by ALL pages -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="top">
+
+  <!-- ==================== TOP BAR (same on every page) ==================== -->
+  <header class="topbar">
+    <a class="menu-button" href="#menu" aria-label="Open menu"><span></span><span></span><span></span></a>
+    <a class="logo" href="index.html">FAIZSHAKIF</a>
+    <div class="lang-switch">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="ms">BM</button>
+    </div>
+  </header>
+
+  <!-- ==================== FULL SCREEN MENU (same on every page) ====================
+       The MENU button links to "#menu". CSS shows this box only when the
+       address ends with #menu. Each link opens another PAGE. -->
+  <nav class="menu" id="menu">
+    <a class="menu-close" href="#top" aria-label="Close menu"><span></span><span></span><span></span></a>
+    <ul>
+      <li><a href="index.html"><span>00</span><span class="menu-text" data-ms="UTAMA">HOME</span></a></li>
+      <li><a href="about.html"><span>01</span><span class="menu-text" data-ms="TENTANG SAYA">ABOUT ME</span></a></li>
+      <li><a href="experience.html" class="current"><span>02</span><span class="menu-text" data-ms="PENGALAMAN">EXPERIENCE</span></a></li>
+      <li><a href="education.html"><span>03</span><span class="menu-text" data-ms="PENDIDIKAN">EDUCATION</span></a></li>
+      <li><a href="skills.html"><span>04</span><span class="menu-text" data-ms="KEMAHIRAN">SKILLS</span></a></li>
+      <li><a href="hobbies.html"><span>06</span><span class="menu-text" data-ms="HOBI">HOBBIES</span></a></li>
+      <li><a href="gallery.html"><span>05</span><span class="menu-text" data-ms="GALERI">GALLERY</span></a></li>
+      <li><a href="sitemap.html"><span>07</span><span class="menu-text" data-ms="Peta Halaman">SITEMAP</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- Back to top button -->
+  <a class="to-top" href="#top" title="Back to top">&uarr;</a>
+
+  <!-- ==================== PAGE CONTENT (everything between the menu and the footer) ==================== -->
+  <main>
+    <!-- ==================== EXPERIENCE (timeline) ==================== -->
+    <section class="section experience" id="experience">
+      <!-- Big title -->
+      <h2 class="big-title" data-ms="PENGALAMAN">EXPERIENCE</h2>
+
+      <!-- Short summary -->
+      <div class="summary">
+        <p class="label" data-ms="RINGKASAN">SUMMARY</p>
+        <p class="small-text" data-ms="Ini ialah pengalaman yang saya perolehi sepanjang perjalanan kerjaya saya.">
+          These are the experiences I have gained throughout my working journey.
+        </p>
+      </div>
+
+      <!-- Side photo -->
+      <div class="photo side-photo"><img src="images/experience-cover.jpg" alt="its so exciting!!1" style="filter: brightness(0.8);"></div>
+
+      <!-- Timeline: four cards, each one opens its photo panel (#gallery-1 ...) -->
+      <div class="steps four">
+        <!-- Card 1 - 2023 Food services -->
+        <article>
+          <p class="year">2023</p>
+          <p class="circle">1</p>
+          <h3 data-ms="PERKHIDMATAN MAKANAN">FOOD SERVICES</h3>
+          <p class="small-text" data-ms="Selepas tamat SPM, saya bekerja dalam bidang katering kerana masih belum pasti hala tuju seterusnya. Pengalaman ini mengajar saya tentang kerjasama berpasukan dan komunikasi.">After completing my SPM, I worked in the catering industry because I was unsure about my next step. This experience taught me teamwork and communication skills.</p>
+          <a class="open-gallery" href="#gallery-1">
+            <span class="gallery-open-icon"><span></span><span></span><span></span></span>
+            <span data-ms="LIHAT GAMBAR">VIEW PHOTOS</span>
+          </a>
+        </article>
+        <!-- Card 2 - 2024 Courier -->
+        <article>
+          <p class="year">2024</p>
+          <p class="circle">2</p>
+          <h3 data-ms="KURIER">COURIER</h3>
+          <p class="small-text" data-ms="Saya pernah bekerja sebagai penghantar barang Shopee. Pekerjaan ini mengajar saya untuk lebih berdisiplin, bertanggungjawab dan bijak menguruskan masa.">I worked as a Shopee courier, delivering parcels to customers. This job taught me to be more disciplined, responsible and manage my time effectively.</p>
+          <a class="open-gallery" href="#gallery-2">
+            <span class="gallery-open-icon"><span></span><span></span><span></span></span>
+            <span data-ms="LIHAT GAMBAR">VIEW PHOTOS</span>
+          </a>
+        </article>
+        <!-- Card 3 - 2025 Freelancer -->
+        <article>
+          <p class="year">2025</p>
+          <p class="circle">3</p>
+          <h3 data-ms="KARYAWAN BEBAS">FREELANCER</h3>
+          <p class="small-text" data-ms="Saya juga pernah menjadi freelance dengan menghasilkan poster dan menyunting video untuk pelajar di sekolah asrama lama saya. Pengalaman ini membantu meningkatkan kreativiti dan kemahiran penyuntingan saya.">I also work as a freelance poster and video editor for students at my former boarding school. This experience helps me improve my creativity and editing skills.</p>
+          <a class="open-gallery" href="#gallery-3">
+            <span class="gallery-open-icon"><span></span><span></span><span></span></span>
+            <span data-ms="LIHAT GAMBAR">VIEW PHOTOS</span>
+          </a>
+        </article>
+        <!-- Card 4 - 2026 Internship -->
+        <article>
+          <p class="year">2026</p>
+          <p class="circle">4</p>
+          <h3 data-ms="LATIHAN INDUSTRI">INTERNSHIP</h3>
+          <p class="small-text" data-ms="Saya telah menjalani latihan industri di MAIWP dan terlibat dalam pembangunan sistem pengurusan Pelan Media. Pengalaman ini memberi peluang kepada saya mengaplikasikan ilmu pembangunan sistem dan pengurusan pangkalan data dalam persekitaran kerja sebenar.">Completed my internship at MAIWP, where I was involved in developing a Media Plan Management System. This experience allowed me to apply my knowledge of system development and database management in a real working environment.</p>
+          <a class="open-gallery" href="#gallery-4">
+            <span class="gallery-open-icon"><span></span><span></span><span></span></span>
+            <span data-ms="LIHAT GAMBAR">VIEW PHOTOS</span>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== INTERNSHIP DETAILS (MAIWP) ==================== -->
+    <section class="section job" id="job">
+      <!-- Company, date and position -->
+      <div class="job-header">
+        <p class="circle">D</p>
+        <div class="job-title-row">
+          <h3 data-ms="MAJLIS AGAMA ISLAM WILAYAH PERSEKUTUAN KUALA LUMPUR">MAJLIS AGAMA ISLAM WILAYAH PERSEKUTUAN</h3>
+          <h3>JULY 2026</h3>
+        </div>
+        <p class="position" data-ms=" LATIHAN INDUSTRI ">INTERNSHIP</p>
+      </div>
+
+      <!-- Side photo -->
+      <div class="photo side-photo"><img src="images/experience-cover1.jpg" alt="At MAIWP"></div>
+
+      <!-- What I did (two columns) -->
+      <ul class="bullets two-columns">
+        <li data-ms="Membangunkan Sistem Pengurusan Pelan Media.">	Developed a Media Plan Management System.</li>
+        <li data-ms="Mengambil gambar dan video sepanjang program">Captured photos and videos during events.</li>
+        <li data-ms="Mengurus rekod dan maklumat kontrak media.">	Managed media contract records and information</li>
+        <li data-ms="Menambah baik fungsi sistem berdasarkan keperluan pengguna.">	Improved system functionality based on user requirements.</li>
+        <li data-ms="Menyusun dan menyelenggara rekod digital.">	Organized and maintained digital records</li>
+        <li data-ms="Membantu mengurus dan menyelaras acara syarikat.">Assisted in organizing and managing company events.</li>
+      </ul>
+
+      <!-- Big title -->
+      <h2 class="big-title right" data-ms="JAWATAN : PELATIH">POSITION : INTERN</h2>
+    </section>
+
+    <!-- ==================== NEXT PAGE LINK (bottom of the page) ==================== -->
+    <div class="page-end">
+      <a class="next-link" href="education.html" data-ms="HALAMAN SETERUSNYA: PENDIDIKAN &rarr;">NEXT PAGE: EDUCATION &rarr;</a>
+    </div>
+  </main>
+    <!-- ==================== PHOTO PANELS (slide up) ==================== -->
+
+  <!-- Panel 1 - 2023 Food services -->
+  <aside class="gallery" id="gallery-1" aria-label="Food services photos">
+    <div class="gallery-inner">
+      <div class="gallery-top">
+        <a class="gallery-close" href="#experience" aria-label="Close photos"><span></span><span></span><span></span></a>
+        <p class="label" data-ms="2023 &middot; GAMBAR SEPANJANG KERJA">2023 &middot; PHOTOS FROM THIS JOB</p>
+      </div>
+      <h2 class="big-title" data-ms="PERKHIDMATAN MAKANAN">FOOD SERVICES</h2>
+      <div class="gallery-grid">
+        <div class="photo"><img src="images/food-service.jpg" alt="Panorama"></div>
+        <div class="photo"><img src="images/food-service1.jpg" alt="Resting"></div>
+        <div class="photo"><img src="images/food-service2.jpg" alt="Working"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Panel 2 - 2024 Courier -->
+  <aside class="gallery" id="gallery-2" aria-label="Courier photos">
+    <div class="gallery-inner">
+      <div class="gallery-top">
+        <a class="gallery-close" href="#experience" aria-label="Close photos"><span></span><span></span><span></span></a>
+        <p class="label" data-ms="2024 &middot; GAMBAR SEPANJANG KERJA">2024 &middot; PHOTOS FROM THIS JOB</p>
+      </div>
+      <h2 class="big-title" data-ms="PENGHANTAR BARANG">COURIER</h2>
+      <div class="gallery-grid">
+        <div class="photo"><img src="images/courier.png"></div>
+        <div class="photo"><img src="images/courier1.jpg"></div>
+        <div class="photo"><img src="images/courier2.jpg"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Panel 3 - 2025 Freelancer -->
+  <aside class="gallery" id="gallery-3" aria-label="Freelancer photos">
+    <div class="gallery-inner">
+      <div class="gallery-top">
+        <a class="gallery-close" href="#experience" aria-label="Close photos"><span></span><span></span><span></span></a>
+        <p class="label" data-ms="2025 &middot; GAMBAR SEPANJANG KERJA">2025 &middot; PHOTOS FROM THIS JOB</p>
+      </div>
+      <h2 class="big-title" data-ms="FREELANCER">FREELANCER</h2>
+      <div class="gallery-grid">
+        <div class="photo"><img src="images/freelancer.jpg"></div>
+        <div class="photo"><img src="images/freelancer1.jpg"></div>
+        <div class="photo"><img src="images/freelancer2.jpg"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Panel 4 - 2026 Internship -->
+  <aside class="gallery" id="gallery-4" aria-label="Internship photos">
+    <div class="gallery-inner">
+      <div class="gallery-top">
+        <a class="gallery-close" href="#experience" aria-label="Close photos"><span></span><span></span><span></span></a>
+        <p class="label" data-ms="2026 &middot; GAMBAR SEPANJANG KERJA">2026 &middot; PHOTOS FROM THIS JOB</p>
+      </div>
+      <h2 class="big-title" data-ms="LATIHAN INDUSTRI">INTERNSHIP</h2>
+      <div class="gallery-grid">
+        <div class="photo"><img src="images/intern1.jpg" alt="Team at MAIWP" style="object-position: center 40%;"></div>
+        <div class="photo"><img src="images/intern.jpg" alt="Developing the Media Plan system" style="object-position: center 55%;"></div>
+        <div class="photo"><img src="images/intern2.jpg" alt="Internship day" style="object-position: center 40%;"></div>
+      </div>
+    </div>
+  </aside>
+  <!-- ==================== FOOTER (same on every page) ==================== -->
+  <footer>
+    <p data-ms="&copy; 2026 SHAH FAIZ. Tugasan IMD318 - UiTM.">&copy; 2026 SHAH FAIZ. IMD318 Assignment - UiTM.</p>
+  </footer>
+
+  <!-- JavaScript: language switch EN / BM (all pages) -->
+  <script src="lang.js"></script>
+</body>
+</html>

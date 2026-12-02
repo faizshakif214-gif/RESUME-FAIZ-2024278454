@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" class="zoom-out">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-ms="Utama | FAIZSHAKIF">Home | FAIZSHAKIF</title>
+
+  <!-- Fonts from Google Fonts: Anton (big headings) + Roboto Condensed (small text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- One CSS file is shared by ALL pages -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="top">
+
+  <!-- ==================== OPENING SCREEN ====================
+       Black screen that shows your name for 2 seconds, then fades away. -->
+  <div class="intro">
+    <p>SHAH FAIZ</p>
+  </div>
+
+  <!-- ==================== TOP BAR (same on every page) ==================== -->
+  <header class="topbar">
+    <a class="menu-button" href="#menu" aria-label="Open menu"><span></span><span></span><span></span></a>
+    <a class="logo" href="index.html">FAIZSHAKIF</a>
+    <div class="lang-switch">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="ms">BM</button>
+    </div>
+  </header>
+
+  <!-- ==================== FULL SCREEN MENU (same on every page) ====================
+       The MENU button links to "#menu". CSS shows this box only when the
+       address ends with #menu. Each link opens another PAGE. -->
+  <nav class="menu" id="menu">
+    <a class="menu-close" href="#top" aria-label="Close menu"><span></span><span></span><span></span></a>
+    <ul>
+      <li><a href="index.html" class="current"><span>00</span><span class="menu-text" data-ms="UTAMA">HOME</span></a></li>
+      <li><a href="about.html"><span>01</span><span class="menu-text" data-ms="TENTANG SAYA">ABOUT ME</span></a></li>
+      <li><a href="experience.html"><span>02</span><span class="menu-text" data-ms="PENGALAMAN">EXPERIENCE</span></a></li>
+      <li><a href="education.html"><span>03</span><span class="menu-text" data-ms="PENDIDIKAN">EDUCATION</span></a></li>
+      <li><a href="skills.html"><span>04</span><span class="menu-text" data-ms="KEMAHIRAN">SKILLS</span></a></li>
+      <li><a href="hobbies.html"><span>06</span><span class="menu-text" data-ms="HOBI">HOBBIES</span></a></li>
+      <li><a href="gallery.html"><span>05</span><span class="menu-text" data-ms="GALERI">GALLERY</span></a></li>
+      <li><a href="sitemap.html"><span>07</span><span class="menu-text" data-ms="Peta Halaman">SITEMAP</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- Back to top button -->
+  <a class="to-top" href="#top" title="Back to top">&uarr;</a>
+
+  <!-- ==================== PAGE CONTENT (everything between the menu and the footer) ==================== -->
+  <main>
+    <!-- ==================== COVER (first slide) ==================== -->
+    <section class="section cover" id="cover">
+      <!-- Big title -->
+      <h1 class="cover-title">RE-<br>SUME</h1>
+
+      <!-- Cover photo -->
+      <div class="photo cover-photo"><img src="images/home-page1.jpg" alt="With My sec Family" style="object-position: center 70%;"></div>
+
+      <!-- Text turned sideways -->
+      <p class="vertical-text" data-ms="PEMBENTANGAN">PRESENTATION</p>
+
+      <!-- Name, info and the small table -->
+      <div class="cover-info">
+        <p><strong data-ms="DIBUAT OLEH:">CREATED BY:</strong> SHAH FAIZ MOHD SHAKIF</p>
+        <p><strong data-ms="MAKLUMAT:">INFO:</strong> KEPONG, KUALA LUMPUR</p>
+        <p><strong data-ms="E-MEL :">EMAIL :</strong> faizshakif214@gmail.com</p>
+        <table>
+          <tr><td data-ms="ID Pelajar">Student ID</td><td>2024278454</td></tr>
+          <tr><td data-ms="Program">Programme</td><td data-ms="Diploma Pengurusan Maklumat">Diploma in Information Management</td></tr>
+          <tr><td data-ms="Tarikh">Date</td><td>28/11/2026</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== CLOCK AND TIME ====================
+         The numbers are filled in by script.js every second. -->
+    <section class="section dark clock" id="clock">
+      <!-- Time and date -->
+      <div class="clock-main">
+        <p class="label" data-ms="MASA SEKARANG (MALAYSIA)">TIME NOW (MALAYSIA)</p>
+        <p class="clock-time" id="clock-time">00:00:00</p>
+        <p class="clock-date" id="clock-date">Loading date...</p>
+      </div>
+
+      <!-- Greeting + button to switch 12h / 24h -->
+      <div class="clock-side">
+        <p class="circle">MY</p>
+        <p class="clock-greeting" id="clock-greeting">HELLO</p>
+        <button class="clock-button" id="clock-switch" type="button">SWITCH TO 12H</button>
+      </div>
+    </section>
+
+    <!-- ==================== CONTENTS (links to the other pages) ==================== -->
+    <section class="section contents" id="contents">
+      <!-- List of links to every page -->
+      <nav class="contents-list">
+        <ul>
+          <li><span>01</span><a href="about.html" data-ms="Tentang Saya">About Me</a></li>
+          <li><span>02</span><a href="experience.html" data-ms="Pengalaman">Experience</a></li>
+          <li><span>03</span><a href="education.html" data-ms="Pendidikan">Education</a></li>
+        </ul>
+        <ul>
+          <li><span>04</span><a href="skills.html" data-ms="Kemahiran">Skills</a></li>
+          <li><span>06</span><a href="hobbies.html" data-ms="Hobi">Hobbies</a></li>
+          <li><span>05</span><a href="gallery.html"><span class="menu-text" data-ms="Galeri">Gallery</span></a></li>
+        </ul>
+        <ul>
+          <li><span>07</span><a href="sitemap.html" data-ms="Peta Halaman">Sitemap</a></li>
+        </ul>
+      </nav>
+
+      <!-- Big title -->
+      <h2 class="big-title" data-ms="KANDUNGAN">CONTENTS</h2>
+      <!-- Wide photo -->
+      <div class="photo wide-photo"><img src="images/home-page.jpg" alt="With My Family" style="object-position: center 53%;"></div>
+    </section>
+
+    <!-- ==================== NEXT PAGE LINK (bottom of the page) ==================== -->
+    <div class="page-end">
+      <a class="next-link" href="about.html" data-ms="HALAMAN SETERUSNYA: TENTANG SAYA &rarr;">NEXT PAGE: ABOUT ME &rarr;</a>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER (same on every page) ==================== -->
+  <footer>
+    <p data-ms="&copy; 2026 SHAH FAIZ. Tugasan IMD318 - UiTM.">&copy; 2026 SHAH FAIZ. IMD318 Assignment - UiTM.</p>
+  </footer>
+
+  <!-- JavaScript: language switch EN / BM (all pages) -->
+  <script src="lang.js"></script>
+  <!-- JavaScript: clock (home page only) -->
+  <script src="script.js"></script>
+</body>
+</html>

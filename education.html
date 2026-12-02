@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-ms="Pendidikan | FAIZSHAKIF">Education | FAIZSHAKIF</title>
+
+  <!-- Fonts from Google Fonts: Anton (big headings) + Roboto Condensed (small text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- One CSS file is shared by ALL pages -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="top">
+
+  <!-- ==================== TOP BAR (same on every page) ==================== -->
+  <header class="topbar">
+    <a class="menu-button" href="#menu" aria-label="Open menu"><span></span><span></span><span></span></a>
+    <a class="logo" href="index.html">FAIZSHAKIF</a>
+    <div class="lang-switch">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="ms">BM</button>
+    </div>
+  </header>
+
+  <!-- ==================== FULL SCREEN MENU (same on every page) ====================
+       The MENU button links to "#menu". CSS shows this box only when the
+       address ends with #menu. Each link opens another PAGE. -->
+  <nav class="menu" id="menu">
+    <a class="menu-close" href="#top" aria-label="Close menu"><span></span><span></span><span></span></a>
+    <ul>
+      <li><a href="index.html"><span>00</span><span class="menu-text" data-ms="UTAMA">HOME</span></a></li>
+      <li><a href="about.html"><span>01</span><span class="menu-text" data-ms="TENTANG SAYA">ABOUT ME</span></a></li>
+      <li><a href="experience.html"><span>02</span><span class="menu-text" data-ms="PENGALAMAN">EXPERIENCE</span></a></li>
+      <li><a href="education.html" class="current"><span>03</span><span class="menu-text" data-ms="PENDIDIKAN">EDUCATION</span></a></li>
+      <li><a href="skills.html"><span>04</span><span class="menu-text" data-ms="KEMAHIRAN">SKILLS</span></a></li>
+      <li><a href="hobbies.html"><span>06</span><span class="menu-text" data-ms="HOBI">HOBBIES</span></a></li>
+      <li><a href="gallery.html"><span>05</span><span class="menu-text" data-ms="GALERI">GALLERY</span></a></li>
+      <li><a href="sitemap.html"><span>07</span><span class="menu-text" data-ms="Peta Halaman">SITEMAP</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- Back to top button -->
+  <a class="to-top" href="#top" title="Back to top">&uarr;</a>
+
+  <!-- ==================== PAGE CONTENT (everything between the menu and the footer) ==================== -->
+  <main>
+    <!-- ==================== EDUCATION (timeline) ==================== -->
+    <section class="section education" id="education">
+      <!-- Side photo -->
+      <div class="photo side-photo"><img src="images/education-cover.jpg" alt="Highschool Era" style="filter: grayscale(0.6);"></div>
+
+      <!-- Four steps, each one opens its split gallery (#edu-gallery-1 ...) -->
+      <div class="steps list">
+        <!-- Step 1 - Kindergarten (2011 - 2012) -->
+        <article>
+          <p class="circle">1</p>
+          <div>
+            <h3>2011-2012</h3>
+            <p class="small-text" data-ms="TADIKA ISLAM MAIWP.">TADIKA ISLAM MAIWP.</p>
+            <p class="small-text" data-ms="Bermula daripada saya berumur 5 tahun hingga 6 tahun.">Started when I'm 5 yeras old untill 6 years old.</p>
+            <a class="open-gallery" href="#edu-gallery-1">
+              <span class="gallery-open-icon"><span></span><span></span><span></span></span>
+              <span data-ms="LIHAT GAMBAR">VIEW PHOTOS</span>
+            </a>
+          </div>
+        </article>
+        <!-- Step 2 - Primary school (2013 - 2018) -->
+        <article>
+          <p class="circle">2</p>
+          <div>
+            <h3>2013-2018</h3>
+            <p class="small-text" data-ms="SEKOLAH KEBANGSAAN TAMAN TUN DR ISMAIL 2.">SEKOLAH KEBANGSAAN TAMAN TUN DR ISMAIL 2.</p>
+            <p class="small-text" data-ms="Era Sekolah Rendah. Bermula daripada saya umur 7 Tahun hingga 12 Tahun.">Primary school era. Started when i'm 7 years old untill 12 years old</p>
+            <a class="open-gallery" href="#edu-gallery-2">
+              <span class="gallery-open-icon"><span></span><span></span><span></span></span>
+              <span data-ms="LIHAT GAMBAR">VIEW PHOTOS</span>
+            </a>
+          </div>
+        </article>
+        <!-- Step 3 - High school (2019 - 2023) -->
+        <article>
+          <p class="circle">3</p>
+          <div>
+            <h3>2019 - 2023</h3>
+            <p class="small-text" data-ms="SEKOLAH MENENGAH TINGGI SETAPAK.">HIGHSCHOOL SETAPAK BOYS SCHOOL.</p>
+            <p class="small-text" data-ms="Fasa yang sangat memainkan peranan dalam membentuk pemikiran yang rasional">The phase that plays a vital role in shaping rational thinking</p>
+            <a class="open-gallery" href="#edu-gallery-3">
+              <span class="gallery-open-icon"><span></span><span></span><span></span></span>
+              <span data-ms="LIHAT GAMBAR">VIEW PHOTOS</span>
+            </a>
+          </div>
+        </article>
+        <!-- Step 4 - University (2024 - 2026) -->
+        <article>
+          <p class="circle">4</p>
+          <div>
+            <h3>2024 - 2026</h3>
+            <p class="small-text" data-ms="Universiti Teknologi MARA Cawangan Johor.">Universiti Teknologi MARA Cawangan Johor.</p>
+            <p class="small-text" data-ms="Satu perjalanan perkembangan diri, daripada seorang yang dahagakan ilmu kepada seseorang yang memahami dunia sebenar.">A journey of growth, from a student who was eager to learn to someone understand the world</p>
+            <a class="open-gallery" href="#edu-gallery-4">
+              <span class="gallery-open-icon"><span></span><span></span><span></span></span>
+              <span data-ms="LIHAT GAMBAR">VIEW PHOTOS</span>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Big title -->
+      <h2 class="big-title" data-ms="PENDIDIKAN">EDUCATION</h2>
+    </section>
+
+        <!-- ==================== SPLIT GALLERIES (open from the line) ==================== -->
+
+    <!-- Gallery 1 - Kindergarten -->
+    <div class="split-gallery" id="edu-gallery-1">
+      <div class="split-inner">
+        <div class="split-top">
+          <p class="label">2011 - 2012 &middot; TADIKA ISLAM MAIWP</p>
+          <a class="gallery-close" href="#education" aria-label="Close photos"><span></span><span></span><span></span></a>
+        </div>
+        <div class="split-grid">
+          <div class="photo"><img src="images/kindergarten.jpg" alt="acticity at kindergarten"></div>
+          <div class="photo"><img src="images/kindergarten1.jpg" alt="activity 1 at kindergarten" style="object-position: top;"></div>
+          <div class="photo"><img src="images/kindergarten2.jpg" alt="activity 2 at kindergarten"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gallery 2 - Primary school -->
+    <div class="split-gallery" id="edu-gallery-2">
+      <div class="split-inner">
+        <div class="split-top">
+          <p class="label">2013 - 2018 &middot; SEKOLAH KEBANGSAAN TAMAN TUN DR ISMAIL 2</p>
+          <a class="gallery-close" href="#education" aria-label="Close photos"><span></span><span></span><span></span></a>
+        </div>
+        <div class="split-grid">
+          <div class="photo"><img src="images/primary-school(1).jpg" alt="With my fellow Friends" ></div>
+          <div class="photo"><img src="images/primary-school(2).jpg" alt="Joining an exhibition"></div>
+          <div class="photo"><img src="images/primary-school(3).jpg" alt="With Friends"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gallery 3 - High school -->
+    <div class="split-gallery" id="edu-gallery-3">
+      <div class="split-inner">
+        <div class="split-top">
+          <p class="label">2019 - 2023 &middot; HIGHSCHOOL SETAPAK BOYS SCHOOL</p>
+          <a class="gallery-close" href="#education" aria-label="Close photos"><span></span><span></span><span></span></a>
+        </div>
+        <div class="split-grid">
+          <div class="photo"><img src="images/highschool.jpg" alt=""></div>
+          <div class="photo"><img src="images/highschool1.jpg" alt=""></div>
+          <div class="photo"><img src="images/highschool2.jpg" alt=""></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gallery 4 - University -->
+    <div class="split-gallery" id="edu-gallery-4">
+      <div class="split-inner">
+        <div class="split-top">
+          <p class="label">2024 - 2026 &middot; UNIVERSITI TEKNOLOGI MARA CAWANGAN JOHOR</p>
+          <a class="gallery-close" href="#education" aria-label="Close photos"><span></span><span></span><span></span></a>
+        </div>
+        <div class="split-grid">
+          <div class="photo"><img src="images/university.jpg" alt="" ></div>
+          <div class="photo"><img src="images/university1.jpg" alt="" ></div>
+          <div class="photo"><img src="images/university2.jpg" alt="" ></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== INSTITUTION (UiTM) ==================== -->
+    <section class="section dark institution" id="institution">
+      <!-- Side photo -->
+      <div class="photo side-photo"><img src="images/university-cover.jpg" alt="University Era"></div>
+
+      <!-- Programme, years and subjects -->
+      <div class="institution-content">
+        <p class="circle">B</p>
+        <div class="job-title-row">
+          <h3>UiTM SEGAMAT</h3>
+          <h3>2024 - 2026</h3>
+        </div>
+        <p class="position" data-ms="Diploma Pengurusan Maklumat">Diploma in Information Management</p>
+
+        <!-- Subjects (two columns) -->
+        <ul class="bullets two-columns">
+          <li data-ms="ASAS PENTADBIRAN ARKIB">FOUNDATION OF ARCHIVES ADMINISTRATION</li>
+          <li data-ms="MULTIMEDIA UNTUK PERSEMBAHAN MAKLUMAT">MULTIMEDIA FOR INFORMATION PRESENTATION</li>
+          <li data-ms="LATIHAN INDUSTRI"> INDUSTRIAL TRAINING</li>
+          <li data-ms="PENGENALAN KEPADA PENGURUSAN DAN REKA BENTUK KANDUNGAN WEB">INTRODUCTION TO WEB CONTENT MANAGEMENT AND DESIGN</li>
+        </ul>
+      </div>
+
+      <!-- Big title -->
+      <h2 class="big-title right" data-ms="INSTITUSI">INSTITUTION</h2>
+    </section>
+
+    <!-- ==================== NEXT PAGE LINK (bottom of the page) ==================== -->
+    <div class="page-end">
+      <a class="next-link" href="skills.html" data-ms="HALAMAN SETERUSNYA: KEMAHIRAN &rarr;">NEXT PAGE: SKILLS &rarr;</a>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER (same on every page) ==================== -->
+  <footer>
+    <p data-ms="&copy; 2026 SHAH FAIZ. Tugasan IMD318 - UiTM.">&copy; 2026 SHAH FAIZ. IMD318 Assignment - UiTM.</p>
+  </footer>
+
+  <!-- JavaScript: language switch EN / BM (all pages) -->
+  <script src="lang.js"></script>
+</body>
+</html>
